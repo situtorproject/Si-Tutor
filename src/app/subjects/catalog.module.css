@@ -161,7 +161,9 @@
 /* ─────────── Subject colour tokens ─────────── */
 .hsc { --tone: #e0f2fe; --accent: #0284c7; }
 .ielts { --tone: #fce7f3; --accent: #db2777; }
+.pte { --tone: #f8e7d7; --accent: #bd673f; }
 .robotics { --tone: #ede9fe; --accent: #7c3aed; }
+.business { --tone: #dceaf0; --accent: #33859a; }
 .mathematics { --tone: #ccfbf1; --accent: #0d9488; }
 .citizenship { --tone: #fef3c7; --accent: #b45309; }
 .engineering { --tone: #dbeafe; --accent: #2563eb; }
@@ -1095,6 +1097,10 @@
 }
 
 @media (max-width: 640px) {
+  .catalogLayout:has(> aside[data-collapsed]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .subjectGrid {
     grid-template-columns: minmax(0, 1fr);
   }

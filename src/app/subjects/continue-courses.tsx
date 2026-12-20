@@ -83,7 +83,7 @@ export function ContinueCourses() {
           <CatalogIcon name="chevron" size={18} />
         </button>
       </div>
-      <div id="continue-courses-content">
+      <div id="continue-courses-content" className={styles.content}>
         {available.length > 0 ? (
           <ul className={styles.list}>
             {available.slice(0, 4).map((course) => <ContinueCourseCard key={course.slug} course={course} />)}

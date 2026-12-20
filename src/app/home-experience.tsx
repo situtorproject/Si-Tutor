@@ -85,8 +85,8 @@ const categoryPosters: Record<string, string> = {
   mathematics: "/home/category-posters/cards/university-stem.jpg",
   engineering: "/home/category-posters/cards/engineering.jpg",
   citizenship: "/home/category-posters/cards/citizenship.jpg",
-  business: "/home/category-posters/cards/robotics.jpg",
-  pte: "/home/category-posters/cards/ielts.jpg",
+  business: "/home/category-posters/Edited-Poster/ai-for-business.jpeg",
+  pte: "/home/category-posters/Edited-Poster/pte.jpeg",
 };
 // Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
 function tiltCard(event: PointerEvent<HTMLElement>) {

@@ -159,3 +159,28 @@
 
 
 .panel[data-collapsed] { width: 76px; justify-self: end; }
+
+@media (max-width: 640px) {
+  .panel[data-collapsed] {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .panel[data-collapsed] .heading {
+    justify-content: space-between;
+    padding: 10px 14px;
+  }
+
+  .panel[data-collapsed] .heading h2 {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .panel[data-collapsed] .content {
+    display: none;
+  }
+}

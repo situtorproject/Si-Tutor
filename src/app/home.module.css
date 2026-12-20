@@ -3163,3 +3163,154 @@
 .page .courseCard .courseHighlight { letter-spacing: .01em; }
 /* "HOW IT WORKS" label text in the cyan accent, like CATEGORIES and FEATURED */
 :global(html[data-pattern="paper"]) .page .howSection .sectionHead .eyebrow { color: #45e5f5 !important; -webkit-text-fill-color: #45e5f5; }
+
+/* Mobile IELTS offer: restore a full-width reading flow after tablet grid placement rules. */
+@media (max-width: 640px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    gap: clamp(14px, 4vw, 22px);
+    width: min(100% - 28px, 460px);
+    min-height: 0;
+    padding: 24px clamp(16px, 5vw, 24px) 28px;
+    border-radius: 22px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    align-self: auto;
+    text-align: left;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoBadge {
+    margin-bottom: 12px;
+    padding: 7px 14px;
+    font-size: 11px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy h2 {
+    display: block;
+    margin-bottom: 10px;
+    font-size: clamp(32px, 10vw, 46px);
+    line-height: .98;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy h2 span {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    font-size: .72em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy p {
+    max-width: 42ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSections {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 340px);
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 0 0 18px;
+    gap: clamp(6px, 2.5vw, 12px);
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection {
+    width: 100%;
+    min-width: 0;
+    align-self: start;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoTileArt {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 458;
+    object-fit: contain;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection strong {
+    inset: auto 0 15%;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoDeal {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(100%, 340px);
+    min-height: 210px;
+    justify-self: center;
+    align-content: center;
+    gap: 9px;
+    margin: 0;
+    padding: 34px 22px 28px;
+    background-size: 100% 100%;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoDeal h3 {
+    font-size: clamp(17px, 5vw, 21px);
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice strong {
+    padding: 3px 13px;
+    font-size: clamp(34px, 10vw, 46px);
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .bestValue {
+    width: min(74%, 190px);
+    margin-top: -44px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .packageDeal {
+    width: min(74%, 190px);
+    margin-top: -2px;
+    margin-bottom: -48px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .ctaButtons {
+    grid-column: 1;
+    grid-row: 4;
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    translate: none;
+    white-space: normal;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons :is(.primary, .ghostLight) {
+    min-height: 48px;
+    max-width: 100%;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons .primary {
+    padding-right: 8px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork::before {
+    inset: 8px;
+    border-radius: 18px;
+  }
+
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork::after {
+    inset: auto -20% -3px;
+    height: 18px;
+  }
+}

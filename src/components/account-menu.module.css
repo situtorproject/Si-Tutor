@@ -254,6 +254,19 @@
 }
 
 @media (max-width: 860px) {
+  .panel {
+    position: fixed;
+    top: calc(var(--site-header-inset, 0px) + 72px);
+    inset-inline: 12px;
+    width: auto;
+    max-width: 360px;
+    max-height: calc(100dvh - var(--site-header-inset, 0px) - 88px);
+    margin-inline: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform-origin: top center;
+  }
+
   .triggerName,
   .chevron {
     display: none;
