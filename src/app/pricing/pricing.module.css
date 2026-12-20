@@ -887,11 +887,13 @@
 :global(html[data-test-color]) .page .card.card { background: linear-gradient(165deg, var(--navy-main), var(--navy-light)); }
 
 /* Single course prices, split by category */
-.categoryTabs {
+.categoryTabs,
+.pricingCategoryTabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 0;
+  margin-bottom: 12px;
 }
 
 .categoryTab {
@@ -926,6 +928,37 @@
 
 .categoryTab[aria-selected="true"] span { background: #06202e1f; }
 .categoryTab:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+
+.coursePriceGroup {
+  margin-top: clamp(32px, 4vw, 48px);
+  container-type: inline-size;
+}
+
+.coursePriceGroup h2 {
+  margin: 0 0 18px;
+  color: #45e5f5;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+
+.coursePriceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (min-width: 560px) {
+  .coursePriceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 1100px) {
+  .coursePriceGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .categoryGroups {
   display: grid;
@@ -976,7 +1009,10 @@
 
 /* ============ Same scale and colours as the Courses page ============ */
 .page { padding: 18px 16px 96px; }
-.inner { width: min(100%, 1240px); }
+.inner { width: min(100%, calc((100% + 32px) * .86)); }
+@media (max-width: 920px) {
+  .inner { width: 100%; }
+}
 
 /* Page shell: the Courses navy wash, with the same faint grid at the top */
 :global(html[data-pattern="paper"]) .page {
@@ -1017,7 +1053,7 @@
   letter-spacing: -.045em;
   line-height: 1.2;
 }
-.lead { max-width: 560px; margin-top: 10px; font-size: 15px; line-height: 1.6; }
+.lead { max-width: none; margin-top: 10px; font-size: 15px; line-height: 1.6; white-space: nowrap; }
 
 /* Cards: Courses' cyan frame, and a smaller price and name */
 .card { padding: 26px clamp(18px, 2vw, 26px); border: 1px solid #45e5f573; }

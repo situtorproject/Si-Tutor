@@ -170,9 +170,11 @@ export function PricingPlans({ plans, subjects, courses }: { plans: Plan[]; subj
         </motion.div>
       </div>
 
-      <div className={styles.grid}>
-        {plans.map((plan, index) => <PlanCard key={plan.id} plan={plan} index={index} onPick={setPicking} />)}
-      </div>
+      {plans.length > 0 && (
+        <div className={styles.grid}>
+          {plans.map((plan, index) => <PlanCard key={plan.id} plan={plan} index={index} onPick={setPicking} />)}
+        </div>
+      )}
 
       {picking && <CoursePicker key={picking.id} plan={picking} subjects={subjects} courses={courses} open onClose={close} />}
     </MotionConfig>

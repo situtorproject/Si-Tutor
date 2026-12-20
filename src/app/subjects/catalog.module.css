@@ -705,7 +705,20 @@
 /* ─────────── Course list ─────────── */
 .courses {
   min-width: 0;
+  container-name: course-area;
+  container-type: inline-size;
 }
+
+.courseArea { min-width: 0; }
+
+.mixedGrid .courseArea {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mixedGrid .courseToolbar { grid-column: 1 / -1; }
+.mixedGrid .courseGrid { display: contents; }
 
 .courseHeading {
   color: #f4f8ff;
@@ -1581,12 +1594,28 @@ li.courseCard > .courseMedia {
 .courseCard[data-style="citizenship"] .courseBody .courseDescription { text-wrap: wrap; }
 
 
-/* Wide screens: always four cards per row (grid view), never five */
-@media (min-width: 1500px) {
+/* Card count follows the actual width left for courses, including browser zoom. */
+@container course-area (min-width: 1000px) {
   .courseGrid:not(.courseList) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mixedGrid .courseArea { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Footer must fit the 4-up cards at any zoom: three-digit prices ($299, $999) plus the button share one line */
+@container course-area (min-width: 780px) and (max-width: 999px) {
+  .courseGrid:not(.courseList) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mixedGrid .courseArea { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container course-area (min-width: 520px) and (max-width: 779px) {
+  .courseGrid:not(.courseList) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mixedGrid .courseArea { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container course-area (max-width: 519px) {
+  .courseGrid:not(.courseList) { grid-template-columns: minmax(0, 1fr); }
+  .mixedGrid .courseArea { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Footer fits three-up cards, including three-digit prices ($299, $999). */
 .courseFooter { gap: 8px; }
 .courseFooter .footerPrice { min-width: 0; font-size: clamp(20px, 1.4vw, 28px); }
 .courseCard .courseFooter .footerPrice .aud { font-size: .8em; }

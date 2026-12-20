@@ -428,7 +428,8 @@ export function CourseBrowser({
       subtitle={isIelts ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target IELTS band score." : isPte ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target PTE Academic score." : subject.description}
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
-      <section className={styles.courses} aria-labelledby="courses-heading">
+      <section className={`${styles.courses} ${(isIelts || isPte) && view === "grid" ? styles.mixedGrid : ""}`} aria-labelledby="courses-heading">
+        <div className={styles.courseArea}>
         <h2 id="courses-heading" className="sr-only">{subject.name} Courses</h2>
         <div className={styles.courseToolbar}>
           <div className={styles.filterGroup}>
@@ -465,8 +466,9 @@ export function CourseBrowser({
             onReset={courses.length ? () => setQuery("") : undefined}
           />
         )}
-        {isIelts && <IeltsPackages />}
-        {isPte && <IeltsPackages exam="pte" />}
+        {isIelts && <IeltsPackages inline={view === "grid"} />}
+        {isPte && <IeltsPackages inline={view === "grid"} exam="pte" />}
+        </div>
       </section>
     </CatalogFrame>
   );

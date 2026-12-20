@@ -8,23 +8,36 @@ import styles from "./pricing.module.css";
 
 const plural = (count: number) => `${count} ${count === 1 ? "course" : "courses"}`;
 
-export function CategoryPrices({ subjects, courses }: { subjects: readonly Subject[]; courses: readonly Course[] }) {
+export function CategoryPrices({
+  subjects,
+  courses,
+  selectedSlug,
+  showTabs = true,
+}: {
+  subjects: readonly Subject[];
+  courses: readonly Course[];
+  selectedSlug?: string;
+  showTabs?: boolean;
+}) {
   const [active, setActive] = useState("all");
+  const selected = selectedSlug ?? active;
   const groups = subjects
     .map((subject) => ({ subject, items: courses.filter((course) => course.subjectSlug === subject.slug) }))
     .filter((group) => group.items.length > 0);
-  const visible = active === "all" ? groups : groups.filter((group) => group.subject.slug === active);
+  const visible = selected === "all" ? groups : groups.filter((group) => group.subject.slug === selected);
 
   return (
     <>
-      <div className={styles.categoryTabs} role="tablist" aria-label="Course categories">
-        {[{ slug: "all", name: "All categories", count: courses.length }, ...groups.map(({ subject, items }) => ({ slug: subject.slug, name: subject.name, count: items.length }))].map((tab) => (
-          <button key={tab.slug} type="button" role="tab" aria-selected={active === tab.slug} className={styles.categoryTab} onClick={() => setActive(tab.slug)}>
-            {tab.name}
-            <span>{tab.count}</span>
-          </button>
-        ))}
-      </div>
+      {showTabs && (
+        <div className={styles.categoryTabs} role="tablist" aria-label="Course categories">
+          {[{ slug: "all", name: "All categories", count: courses.length }, ...groups.map(({ subject, items }) => ({ slug: subject.slug, name: subject.name, count: items.length }))].map((tab) => (
+            <button key={tab.slug} type="button" role="tab" aria-selected={active === tab.slug} className={styles.categoryTab} onClick={() => setActive(tab.slug)}>
+              {tab.name}
+              <span>{tab.count}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className={styles.categoryGroups}>
         {visible.map(({ subject, items }) => (

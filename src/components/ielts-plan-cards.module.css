@@ -1,10 +1,26 @@
 .packages {
-  /* Breaks out of the pricing column to the same width as the home page content (86% of the screen). */
+  /* Matches the Courses content width while staying aligned with the Pricing intro. */
   width: 86vw;
   margin-inline: calc(50% - 43vw);
   margin-top: clamp(32px, 4vw, 48px);
   scroll-margin-top: 110px;
   container-type: inline-size;
+}
+
+@media (max-width: 920px) {
+  .packages {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+.sectionTitle {
+  margin: 0 0 18px;
+  color: #45e5f5;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.15;
 }
 
 .grid {
@@ -198,11 +214,11 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: linear-gradient(135deg, #3b82f6, #45e5f5);
   color: #04202e;
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: .06em;
 }
