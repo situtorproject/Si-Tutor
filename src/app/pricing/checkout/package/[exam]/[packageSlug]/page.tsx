@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { PackageCheckout } from "@/components/course-access";
+import PackageCheckout from "@/components/package-checkout";
 import { ieltsPackages, ptePackages } from "@/lib/plans";
 
 export default async function PackagePaymentPage({ params }: { params: Promise<{ exam: string; packageSlug: string }> }) {
