@@ -79,12 +79,12 @@ function Hero() {
 /* ─────────── Categories ─────────── */
 
 const categoryPosters: Record<string, string> = {
-  hsc: "/home/category-posters/cards/hsc.jpg",
-  ielts: "/home/category-posters/cards/ielts.jpg",
-  robotics: "/home/category-posters/cards/robotics.jpg",
-  mathematics: "/home/category-posters/cards/university-stem.jpg",
-  engineering: "/home/category-posters/cards/engineering.jpg",
-  citizenship: "/home/category-posters/cards/citizenship.jpg",
+  hsc: "/home/category-posters/Edited-Poster/hsc-category.webp",
+  ielts: "/home/category-posters/Edited-Poster/ielts-category.webp",
+  robotics: "/home/category-posters/Edited-Poster/ai-robotics-category.webp",
+  mathematics: "/home/category-posters/Edited-Poster/university-stem-category.webp",
+  engineering: "/home/category-posters/Edited-Poster/engineering-technology-category.webp",
+  citizenship: "/home/category-posters/Edited-Poster/australian-citizenship-category.webp",
   business: "/home/category-posters/Edited-Poster/ai-for-business.jpeg",
   pte: "/home/category-posters/Edited-Poster/pte.jpeg",
 };
@@ -173,15 +173,6 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
                     fill
                     sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
                   />
-                  {subject.slug === "hsc" && (
-                    <Image
-                      className={`${styles.categoryPoster} ${styles.categoryPosterSet3}`}
-                      src="/home/category-posters/cards/hsc-set3-bright.png"
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
-                    />
-                  )}
                 </span>
                 <span className={styles.categoryAction}>
                   View Courses
