@@ -37,8 +37,11 @@ export function PricingCategoryBrowser({ subjects, courses }: { subjects: readon
     .filter((group) => group.items.length > 0);
   const hasIelts = active === "all" || active === "ielts";
   const hasPte = active === "all" || active === "pte";
-  const priceGroups = groups.filter(({ subject }) =>
-    subject.slug !== "ielts" && subject.slug !== "pte" && active !== "all" && subject.slug === active);
+  // IELTS and PTE have package layouts. Every other category gets its own
+  // course-price grid when selected, while remaining hidden in the default view.
+  const selectedPriceGroup = active === "all" || active === "ielts" || active === "pte"
+    ? undefined
+    : groups.find(({ subject }) => subject.slug === active);
 
   return (
     <>
@@ -63,14 +66,14 @@ export function PricingCategoryBrowser({ subjects, courses }: { subjects: readon
       {hasIelts && <IeltsPackages variant="plans" courses={courses.filter((course) => course.subjectSlug === "ielts")} />}
       {hasPte && <IeltsPackages variant="plans" exam="pte" courses={courses.filter((course) => course.subjectSlug === "pte")} />}
 
-      {priceGroups.map(({ subject, items }) => (
-        <section key={subject.slug} className={styles.coursePriceGroup} aria-labelledby={`pricing-${subject.slug}`}>
-          <h2 id={`pricing-${subject.slug}`}>{subject.name}</h2>
+      {selectedPriceGroup && (
+        <section key={selectedPriceGroup.subject.slug} className={styles.coursePriceGroup} aria-labelledby={`pricing-${selectedPriceGroup.subject.slug}`}>
+          <h2 id={`pricing-${selectedPriceGroup.subject.slug}`}>{selectedPriceGroup.subject.name}</h2>
           <ul className={styles.coursePriceGrid}>
-            {items.map((course) => <CoursePriceCard key={course.slug} course={course} />)}
+            {selectedPriceGroup.items.map((course) => <CoursePriceCard key={course.slug} course={course} />)}
           </ul>
         </section>
-      ))}
+      )}
     </>
   );
 }
