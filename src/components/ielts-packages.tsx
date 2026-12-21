@@ -98,7 +98,7 @@ function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }
             <p className={plan.compactDescription}>{item.focus}</p>
             <hr className={plan.divider} />
             <Link href={`/pricing/checkout/package/${exam}/${item.slug}`} className={`${plan.cta} ${plan.compactCta}`}>
-              Buy now <span aria-hidden="true">→</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.2 11h11.3l2-8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>BUY NOW
             </Link>
           </li>
         ))}
@@ -120,7 +120,7 @@ function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }
             <p className={plan.compactDescription}>{course.description}</p>
             <hr className={plan.divider} />
             <Link href={`/courses/${course.slug}/checkout`} className={`${plan.cta} ${plan.compactCta}`}>
-              Buy now <span aria-hidden="true">→</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.2 11h11.3l2-8H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>BUY NOW
             </Link>
           </li>
         ))}

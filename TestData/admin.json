@@ -21,6 +21,39 @@
   },
   "orders": [
     {
+      "id": "SI-10391",
+      "createdAt": "2026-12-21T15:10:07.475Z",
+      "studentId": "demo-student",
+      "studentName": "Alex Morgan",
+      "studentEmail": "student@si-tutor.example",
+      "plan": "package",
+      "items": [
+        {
+          "slug": "ielts-listening",
+          "title": "IELTS Foundation · IELTS Listening",
+          "price": 49.75
+        },
+        {
+          "slug": "ielts-reading",
+          "title": "IELTS Foundation · IELTS Reading",
+          "price": 49.75
+        },
+        {
+          "slug": "ielts-writing",
+          "title": "IELTS Foundation · IELTS Writing",
+          "price": 49.75
+        },
+        {
+          "slug": "ielts-speaking",
+          "title": "IELTS Foundation · IELTS Speaking",
+          "price": 49.75
+        }
+      ],
+      "total": 199,
+      "method": "Stripe",
+      "status": "paid"
+    },
+    {
       "id": "SI-10390",
       "createdAt": "2026-12-17T06:39:41.335Z",
       "studentId": "0ba6b7db-b286-4ccd-b9f2-69dfe6597bf4",
