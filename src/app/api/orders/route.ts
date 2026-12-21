@@ -4,7 +4,7 @@ import { nextOrderId, updateAdminData } from "@/lib/server/admin-store";
 import { getPublicCourses } from "@/lib/server/catalog-store";
 import { readSession } from "@/lib/server/session";
 import { findUser, setEnrollment } from "@/lib/server/user-repository";
-import { bundleDiscount, bundleTotal, getPlan } from "@/lib/plans";
+import { bundleDiscount, bundleTotal, getPlan, ieltsPackages, ptePackages } from "@/lib/plans";
 
 export const runtime = "nodejs";
 
@@ -19,8 +19,8 @@ export async function POST(request: NextRequest) {
   if (!user) return NextResponse.json({ error: "Please log in again." }, { status: 401 });
 
   try {
-    const body = await request.json() as { plan?: string; slugs?: unknown; method?: string };
-    const plan = (["single", "bundle", "all-access", "cart"].includes(body.plan ?? "") ? body.plan : "single") as PlanKind;
+    const body = await request.json() as { plan?: string; slugs?: unknown; method?: string; exam?: string; packageSlug?: string };
+    const plan = (["single", "bundle", "all-access", "cart", "package"].includes(body.plan ?? "") ? body.plan : "single") as PlanKind;
     const method = methods[body.method ?? ""] ?? "Stripe";
     const catalog = await getPublicCourses();
     const slugs = Array.isArray(body.slugs) ? [...new Set(body.slugs.filter((slug): slug is string => typeof slug === "string"))] : [];
@@ -39,6 +39,20 @@ export async function POST(request: NextRequest) {
       // Keep the line items adding up to the total after rounding.
       const gap = Math.round((total - items.reduce((sum, item) => sum + item.price, 0)) * 100) / 100;
       items[items.length - 1].price = Math.round((items[items.length - 1].price + gap) * 100) / 100;
+    } else if (plan === "package") {
+      const exam = body.exam === "pte" ? "pte" : body.exam === "ielts" ? "ielts" : null;
+      const packages = exam === "pte" ? ptePackages : exam === "ielts" ? ieltsPackages : [];
+      const selectedPackage = packages.find((item) => item.slug === body.packageSlug);
+      if (!exam || !selectedPackage) return NextResponse.json({ error: "Choose a valid course package." }, { status: 400 });
+      const packageCourses = catalog.filter((course) => course.subjectSlug === exam);
+      if (packageCourses.length !== 4) return NextResponse.json({ error: "This package is currently unavailable." }, { status: 400 });
+      total = selectedPackage.price;
+      const share = Math.round((total / packageCourses.length) * 100) / 100;
+      items = packageCourses.map((course, index) => ({
+        slug: course.slug,
+        title: `${selectedPackage.name} · ${course.title}`,
+        price: index === packageCourses.length - 1 ? Math.round((total - share * (packageCourses.length - 1)) * 100) / 100 : share,
+      }));
     } else if (plan === "cart") {
       if (chosen.length < 1 || chosen.length > 20) return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
       items = chosen.map((course) => ({ slug: course.slug, title: course.title, price: course.price }));

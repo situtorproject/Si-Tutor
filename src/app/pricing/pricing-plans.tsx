@@ -157,16 +157,10 @@ export function PricingPlans({ plans, subjects, courses }: { plans: Plan[]; subj
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
           <p className={styles.eyebrow}>PLANS & PRICING</p>
           <h1 className={styles.title}>Pricing</h1>
-          <p className={styles.lead}>Pick one course, bundle three, or unlock everything. Every plan includes 90 days of access.</p>
-        </motion.div>
-        <motion.div
-          className={styles.accessPill}
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease, delay: 0.2 }}
-        >
-          <span className={styles.pillActive}>90 days access</span>
-          <span>Every plan</span>
+          <p className={styles.lead}>
+            <span>90-Day Access · Every Course</span>
+            <strong className={styles.pricingTagline}>Learn Smarter. Achieve More.</strong>
+          </p>
         </motion.div>
       </div>
 

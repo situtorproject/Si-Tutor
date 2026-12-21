@@ -612,7 +612,7 @@
 /* Sized from the card so the pill stays below the artwork at every width. */
 .categoryAction {
   position: absolute;
-  bottom: 4cqw;
+  bottom: clamp(8px, 2.5cqw, 14px);
   left: 4.5cqw;
   display: flex;
   align-items: center;
@@ -656,6 +656,10 @@
   transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
 }
 
+:global(html[data-pattern="paper"]) .categoryVisual[data-category="engineering"] .categoryPoster {
+  transform: translate(1.5%, 2%) scale(1.03);
+}
+
 .categoryPosterSet3 {
   opacity: 0;
 }
@@ -671,6 +675,10 @@
 .categoryCard:hover .categoryPoster,
 .categoryCard:focus-visible .categoryPoster {
   transform: translateX(1.5%) scale(1.06);
+}
+
+:global(html[data-pattern="paper"]) .categoryCard:is(:hover, :focus-visible) .categoryVisual[data-category="engineering"] .categoryPoster {
+  transform: translate(1.5%, 2%) scale(1.06);
 }
 
 /* How it works */

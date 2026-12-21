@@ -23,6 +23,36 @@
   line-height: 1.15;
 }
 
+.collectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+  color: #9bb2c9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.collectionHeading::before,
+.collectionHeading::after {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #45617c);
+  content: "";
+}
+
+.collectionHeading::after { transform: rotate(180deg); }
+
+.skillsHeading {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid #45617c66;
+}
+
 .grid {
   display: grid;
   gap: 20px;
@@ -51,12 +81,87 @@
   background: linear-gradient(165deg, var(--navy-main, #142746), var(--navy-light, #1d3a63));
   color: #fff;
   box-shadow: 0 24px 50px -32px #020817cc;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .35s, box-shadow .35s;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-within {
+  transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   border-color: #45e5f566;
   box-shadow: 0 30px 60px -30px #45e5f540;
+}
+
+.card:active {
+  transform: perspective(900px) translateY(-2px) scale(.99) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.compactCard {
+  min-height: 220px;
+  padding: 20px 16px 16px;
+}
+
+.compactCard[data-popular="true"] {
+  border-color: #5bdfff;
+  box-shadow: 0 0 0 1px #b34bff88, 0 0 26px #38bdf855, 0 24px 50px -32px #020817cc;
+}
+
+.popular {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  z-index: 1;
+  padding: 4px 12px;
+  border: 1px solid #91eaff;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #24c9ed, #9872f2);
+  color: #071a32;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.compactCard .name {
+  margin-top: 8px;
+}
+
+.compactCard .priceRow {
+  margin-top: 12px;
+}
+
+.compactDescription {
+  min-height: 0;
+  margin: 8px 8px 0;
+  color: #b9c9e0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.compactCard .divider {
+  margin: 10px 14px 14px;
+}
+
+.compactCard .compactCta {
+  margin: auto 0 0;
+  background: #45e5f5;
+  color: #06202e;
+  font-weight: 800;
+}
+
+.compactCard .compactCta:hover,
+.compactCard .compactCta:focus-visible {
+  background: #fff;
+  color: #075985;
+}
+
+.compactCard .compactCta:active {
+  background: #075985;
+  color: #fff;
 }
 
 /* The band is the headline of the card: a soft cyan panel with the number centred */
@@ -199,7 +304,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
+  .card { transition: none; transform: none; }
+  .card:hover,
+  .card:focus-within,
+  .card:active { transform: none; }
 }
 
 /* Panel and button share one wrapper, so their edges always line up with the list above */

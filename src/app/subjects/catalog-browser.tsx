@@ -243,7 +243,7 @@ function CatalogFrame({
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16V20H4zM4 10.5h16M8 3.5v5M16 3.5v5M8 14h1M11.5 14h1M15 14h1M8 17h1M11.5 17h1" /></svg>
                   90-Day Access · Every Course
                 </span>
-                <h2 id="catalog-banner-title">Learn Smarter. <em>Achieve More.</em></h2>
+                <h2 id="catalog-banner-title">Learn Smarter. <span>Achieve More.</span></h2>
                 <p>
                   Buy once and keep every lesson and study file for 90 days.{" "}<br className={styles.bannerDescriptionBreak} />
                   Choose a bundle to save more while you learn at your own pace.

@@ -912,10 +912,14 @@
 }
 
 .categoryTab span {
+  min-width: 22px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: #ffffff14;
+  background: #203a5e;
+  color: #f4f8ff;
   font-size: 11.5px;
+  font-weight: 750;
+  text-align: center;
 }
 
 .categoryTab:hover { border-color: #45e5f5; color: #fff; }
@@ -926,7 +930,10 @@
   color: #06202e;
 }
 
-.categoryTab[aria-selected="true"] span { background: #06202e1f; }
+.categoryTab[aria-selected="true"] span {
+  background: #0b5c70;
+  color: #fff;
+}
 .categoryTab:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
 
 .coursePriceGroup {
@@ -1053,7 +1060,24 @@
   letter-spacing: -.045em;
   line-height: 1.2;
 }
-.lead { max-width: none; margin-top: 10px; font-size: 15px; line-height: 1.6; white-space: nowrap; }
+.lead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  max-width: none;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.pricingTagline {
+  display: inline;
+  color: #bdcede;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 750;
+  line-height: 1.5;
+}
 
 /* Cards: Courses' cyan frame, and a smaller price and name */
 .card { padding: 26px clamp(18px, 2vw, 26px); border: 1px solid #45e5f573; }

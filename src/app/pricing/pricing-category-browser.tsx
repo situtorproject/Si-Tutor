@@ -3,34 +3,29 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import { CatalogIcon } from "@/components/catalog-shell";
 import { IeltsPackages } from "@/components/ielts-packages";
+import { resetPricingCardTilt, tiltPricingCard } from "@/components/pricing-card-tilt";
 import type { Course, Subject } from "@/lib/catalog";
 
 import plan from "@/components/ielts-plan-cards.module.css";
 import { PricingPlans } from "./pricing-plans";
 import styles from "./pricing.module.css";
 
-function CoursePriceCard({ course, category }: { course: Course; category: string }) {
+function CoursePriceCard({ course }: { course: Course }) {
   return (
-    <li className={plan.card}>
-      <span className={plan.tag}>{category}</span>
+    <li
+      className={`${plan.card} ${plan.compactCard}`}
+      onPointerMove={tiltPricingCard}
+      onPointerLeave={resetPricingCardTilt}
+    >
       <h3 className={plan.name}>{course.title}</h3>
       <p className={plan.priceRow}>
         <span className={plan.price}>${course.price}</span>
         <span className={plan.unit}>AUD<small>/ course · 90 days</small></span>
       </p>
-      <p className={plan.description}>{course.description}</p>
+      <p className={plan.compactDescription}>{course.description}</p>
       <hr className={plan.divider} />
-      <ul className={plan.features}>
-        <li><CatalogIcon name="check" size={14} /><span>{course.lessonCount} video lesson{course.lessonCount === 1 ? "" : "s"}</span></li>
-        <li><CatalogIcon name="check" size={14} /><span>90 days access</span></li>
-        <li><CatalogIcon name="check" size={14} /><span>Downloadable study files</span></li>
-        <li><CatalogIcon name="check" size={14} /><span>Learning progress tracking</span></li>
-      </ul>
-      <div className={plan.foot}>
-        <Link href={`/courses/${course.slug}`} className={plan.cta}>View details <span aria-hidden="true">→</span></Link>
-      </div>
+      <Link href={`/courses/${course.slug}/checkout`} className={`${plan.cta} ${plan.compactCta}`}>Buy now <span aria-hidden="true">→</span></Link>
     </li>
   );
 }
@@ -43,7 +38,7 @@ export function PricingCategoryBrowser({ subjects, courses }: { subjects: readon
   const hasIelts = active === "all" || active === "ielts";
   const hasPte = active === "all" || active === "pte";
   const priceGroups = groups.filter(({ subject }) =>
-    subject.slug !== "ielts" && subject.slug !== "pte" && (active === "all" || subject.slug === active));
+    subject.slug !== "ielts" && subject.slug !== "pte" && active !== "all" && subject.slug === active);
 
   return (
     <>
@@ -65,14 +60,14 @@ export function PricingCategoryBrowser({ subjects, courses }: { subjects: readon
         ))}
       </div>
 
-      {hasIelts && <IeltsPackages variant="plans" />}
-      {hasPte && <IeltsPackages variant="plans" exam="pte" />}
+      {hasIelts && <IeltsPackages variant="plans" courses={courses.filter((course) => course.subjectSlug === "ielts")} />}
+      {hasPte && <IeltsPackages variant="plans" exam="pte" courses={courses.filter((course) => course.subjectSlug === "pte")} />}
 
       {priceGroups.map(({ subject, items }) => (
         <section key={subject.slug} className={styles.coursePriceGroup} aria-labelledby={`pricing-${subject.slug}`}>
           <h2 id={`pricing-${subject.slug}`}>{subject.name}</h2>
           <ul className={styles.coursePriceGrid}>
-            {items.map((course) => <CoursePriceCard key={course.slug} course={course} category={subject.name} />)}
+            {items.map((course) => <CoursePriceCard key={course.slug} course={course} />)}
           </ul>
         </section>
       ))}

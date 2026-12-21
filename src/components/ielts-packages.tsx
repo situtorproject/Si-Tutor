@@ -3,7 +3,8 @@ import Link from "next/link";
 
 import card from "@/app/subjects/catalog.module.css";
 import { CatalogIcon } from "@/components/catalog-shell";
-import { formatCoursePrice } from "@/lib/catalog";
+import { resetPricingCardTilt, tiltPricingCard } from "@/components/pricing-card-tilt";
+import { formatCoursePrice, type Course } from "@/lib/catalog";
 import { ieltsPackages, ptePackages } from "@/lib/plans";
 
 import styles from "./ielts-packages.module.css";
@@ -29,8 +30,8 @@ function PackageSkills({ className }: { className: string }) {
 }
 
 /** The four packages for an exam. They use the course card styles, so both kinds of card stay the same. */
-export function IeltsPackages({ variant = "cards", exam = "ielts", inline = false }: { variant?: "cards" | "plans"; exam?: Exam; inline?: boolean }) {
-  if (variant === "plans") return <PlanCards exam={exam} />;
+export function IeltsPackages({ variant = "cards", exam = "ielts", inline = false, courses = [] }: { variant?: "cards" | "plans"; exam?: Exam; inline?: boolean; courses?: readonly Course[] }) {
+  if (variant === "plans") return <PlanCards exam={exam} courses={courses} />;
   const { label, tag, Unit, packages } = exams[exam];
   const packageCards = packages.map((item) => {
     const CardWrapper = inline ? "article" : "li";
@@ -72,39 +73,59 @@ export function IeltsPackages({ variant = "cards", exam = "ielts", inline = fals
 }
 
 /** Pricing page version: the same look as the plan cards above it, with the band as the headline instead of a cover image. */
-function PlanCards({ exam }: { exam: Exam }) {
-  const { label, tag, Unit, packages, href } = exams[exam];
+function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }) {
+  const { label, tag, packages } = exams[exam];
   return (
     <section id={`${exam}-packages`} className={plan.packages} aria-labelledby={`${exam}-packages-title`}>
       <h2 id={`${exam}-packages-title`} className={plan.sectionTitle}>{label}</h2>
+      <h3 className={plan.collectionHeading}>All-in-One Packages</h3>
       <ul className={plan.grid}>
-        {packages.map((item) => (
-          <li key={item.name} className={plan.card}>
+        {packages.map((item, index) => (
+          <li
+            key={item.name}
+            className={`${plan.card} ${plan.compactCard}`}
+            data-popular={index === 1 || undefined}
+            onPointerMove={tiltPricingCard}
+            onPointerLeave={resetPricingCardTilt}
+          >
             <span className={plan.tag}>{tag}</span>
+            {index === 1 && <span className={plan.popular}>Most Popular</span>}
             <h3 className={plan.name}>{item.name}</h3>
             <p className={plan.priceRow}>
               <span className={plan.price}>${item.price}</span>
               <span className={plan.unit}>AUD<small>/ package · 90 days</small></span>
             </p>
-            <p className={plan.description}>{item.focus}</p>
+            <p className={plan.compactDescription}>{item.focus}</p>
             <hr className={plan.divider} />
-            <ul className={plan.features}>
-              {item.perks.map((perk) => (
-                <li key={perk}><CatalogIcon name="check" size={14} /><span>{perk}</span></li>
-              ))}
-            </ul>
-            <div className={plan.foot}>
-              <p className={plan.bandText}>
-                <small>Target {Unit.toLowerCase()}</small>
-                <strong>{item.band}</strong>
-              </p>
-              <Link href={href} className={plan.cta}>
-                View details <span aria-hidden="true">→</span>
-              </Link>
-            </div>
+            <Link href={`/pricing/checkout/package/${exam}/${item.slug}`} className={`${plan.cta} ${plan.compactCta}`}>
+              Buy now <span aria-hidden="true">→</span>
+            </Link>
           </li>
         ))}
       </ul>
+      {courses.length > 0 && <h3 className={`${plan.collectionHeading} ${plan.skillsHeading}`}>Single Skill Courses</h3>}
+      {courses.length > 0 && <ul className={plan.grid}>
+        {courses.map((course) => (
+          <li
+            key={course.slug}
+            className={`${plan.card} ${plan.compactCard}`}
+            onPointerMove={tiltPricingCard}
+            onPointerLeave={resetPricingCardTilt}
+          >
+            <h3 className={plan.name}>{course.title}</h3>
+            <p className={plan.priceRow}>
+              <span className={plan.price}>${course.price}</span>
+              <span className={plan.unit}>AUD<small>/ course · 90 days</small></span>
+            </p>
+            <p className={plan.compactDescription}>{course.description}</p>
+            <hr className={plan.divider} />
+            <Link href={`/courses/${course.slug}/checkout`} className={`${plan.cta} ${plan.compactCta}`}>
+              Buy now <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      }
     </section>
   );
 }

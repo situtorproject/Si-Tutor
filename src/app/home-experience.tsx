@@ -79,14 +79,14 @@ function Hero() {
 /* ─────────── Categories ─────────── */
 
 const categoryPosters: Record<string, string> = {
-  hsc: "/home/category-posters/Edited-Poster/hsc-category.webp",
-  ielts: "/home/category-posters/Edited-Poster/ielts-category.webp",
-  robotics: "/home/category-posters/Edited-Poster/ai-robotics-category.webp",
-  mathematics: "/home/category-posters/Edited-Poster/university-stem-category.webp",
-  engineering: "/home/category-posters/Edited-Poster/engineering-technology-category.webp",
-  citizenship: "/home/category-posters/Edited-Poster/australian-citizenship-category.webp",
-  business: "/home/category-posters/Edited-Poster/ai-for-business.jpeg",
-  pte: "/home/category-posters/Edited-Poster/pte.jpeg",
+  hsc: "/home/category-posters/Edited-Poster/hsc-category-v2.webp",
+  ielts: "/home/category-posters/Edited-Poster/ielts-category-v2.webp",
+  robotics: "/home/category-posters/Edited-Poster/ai-robotics-category-v2.webp",
+  mathematics: "/home/category-posters/Edited-Poster/university-stem-category-v3.webp",
+  engineering: "/home/category-posters/Edited-Poster/engineering-technology-category-v5.webp",
+  citizenship: "/home/category-posters/Edited-Poster/australian-citizenship-category-v2.webp",
+  business: "/home/category-posters/Edited-Poster/ai-for-business-category-v4.webp",
+  pte: "/home/category-posters/Edited-Poster/pte-category-v2.webp",
 };
 // Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
 function tiltCard(event: PointerEvent<HTMLElement>) {
@@ -106,6 +106,15 @@ function resetTilt(event: PointerEvent<HTMLElement>) {
 function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; courseCounts: Record<string, number> }) {
   const gridRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  const displayedSubjects = [...subjects];
+  const businessIndex = displayedSubjects.findIndex((subject) => subject.slug === "business");
+  const engineeringIndex = displayedSubjects.findIndex((subject) => subject.slug === "engineering");
+  if (businessIndex >= 0 && engineeringIndex >= 0) {
+    [displayedSubjects[businessIndex], displayedSubjects[engineeringIndex]] = [
+      displayedSubjects[engineeringIndex],
+      displayedSubjects[businessIndex],
+    ];
+  }
 
   // The card crossing the middle of the screen is named under the sticky title.
   useEffect(() => {
@@ -123,7 +132,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
     return () => observer.disconnect();
   }, []);
 
-  const current = subjects[active];
+  const current = displayedSubjects[active];
 
   return (
     <section className={`${styles.section} ${styles.categorySection}`} id="subjects" aria-labelledby="subjects-title">
@@ -134,7 +143,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
         {current && (
           <div className={styles.categoryNow} aria-hidden="true">
             <span className={styles.categoryNowCount}>
-              {String(active + 1).padStart(2, "0")}<small> / {String(subjects.length).padStart(2, "0")}</small>
+              {String(active + 1).padStart(2, "0")}<small> / {String(displayedSubjects.length).padStart(2, "0")}</small>
             </span>
             <span key={current.slug} className={styles.categoryNowName}>
               <Arrow size={18} /> {current.name}
@@ -144,7 +153,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
       </motion.div>
 
       <ul className={styles.categoryGrid} ref={gridRef}>
-        {subjects.map((subject, index) => {
+        {displayedSubjects.map((subject, index) => {
           const count = courseCounts[subject.slug] ?? 0;
           return (
             <motion.li

@@ -4,7 +4,7 @@ import type { Course, Subject } from "@/lib/catalog";
 
 export type PaymentMethod = "PayPal" | "Stripe" | "Afterpay";
 export type OrderStatus = "paid" | "pending" | "refund_requested" | "refunded" | "failed";
-export type PlanKind = "single" | "bundle" | "all-access" | "cart";
+export type PlanKind = "single" | "bundle" | "all-access" | "cart" | "package";
 
 export type Order = {
   id: string;
