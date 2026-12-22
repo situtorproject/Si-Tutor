@@ -79,14 +79,14 @@ function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }
     <section id={`${exam}-packages`} className={plan.packages} aria-labelledby={`${exam}-packages-title`}>
       <header className={plan.sectionHeader}>
         <h2 id={`${exam}-packages-title`} className={plan.sectionTitle}>{label} <span>Pricing</span></h2>
-        <p className={plan.sectionSubtitle}>90 days access · One-time payment</p>
+        <p className={plan.sectionSubtitle}>90 days access One-time payment</p>
       </header>
       {courses.length > 0 && <h3 className={`${plan.collectionHeading} ${plan.skillsHeading}`}>Single Skill Courses</h3>}
       {courses.length > 0 && <ul className={plan.grid}>
         {courses.map((course) => (
           <li key={course.slug} className={`${plan.card} ${plan.compactCard}`} onPointerMove={tiltPricingCard} onPointerLeave={resetPricingCardTilt}>
             <h3 className={plan.name}>{course.title}</h3>
-            <p className={plan.priceRow}><span className={plan.price}>${course.price}</span><span className={plan.unit}>AUD<small>/ 90-day package</small></span></p>
+            <p className={`${plan.priceRow} ${plan.singlePriceRow}`}><span className={plan.price}>${course.price}</span><span className={plan.unit}>AUD</span></p>
             <p className={plan.compactDescription}>{course.description}</p>
             <hr className={plan.divider} />
             <Link href={`/courses/${course.slug}/checkout`} className={`${plan.cta} ${plan.compactCta}`}>
@@ -110,7 +110,7 @@ function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }
             <h3 className={plan.name}>{item.name}</h3>
             <p className={plan.priceRow}>
               <span className={plan.price}>${item.price}</span>
-              <span className={plan.unit}>AUD<small>90-day package</small></span>
+              <span className={plan.unit}>AUD</span>
             </p>
             <p className={plan.compactDescription}>{item.focus}</p>
             <hr className={plan.divider} />

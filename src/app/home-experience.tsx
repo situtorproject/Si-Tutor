@@ -79,14 +79,14 @@ function Hero() {
 /* ─────────── Categories ─────────── */
 
 const categoryPosters: Record<string, string> = {
-  hsc: "/home/category-posters/Edited-Poster/hsc-category-v2.webp",
-  ielts: "/home/category-posters/Edited-Poster/ielts-category-v2.webp",
-  robotics: "/home/category-posters/Edited-Poster/ai-robotics-category-v2.webp",
-  mathematics: "/home/category-posters/Edited-Poster/university-stem-category-v3.webp",
-  engineering: "/home/category-posters/Edited-Poster/engineering-technology-category-v5.webp",
-  citizenship: "/home/category-posters/Edited-Poster/australian-citizenship-category-v2.webp",
-  business: "/home/category-posters/Edited-Poster/ai-for-business-category-v4.webp",
-  pte: "/home/category-posters/Edited-Poster/pte-category-v2.webp",
+  hsc: "/home/category-posters/hsc-bg-1600x900.jpg",
+  ielts: "/home/category-posters/ielts-bg-1600x900.jpg",
+  robotics: "/home/category-posters/ai-robotics-bg-1600x900.jpg",
+  mathematics: "/home/category-posters/university-stem-bg-1600x900.jpg",
+  engineering: "/home/category-posters/engineering-technology-bg-v2.png",
+  citizenship: "/home/category-posters/australian-citizenship-bg-1600x900.jpg",
+  business: "/home/category-posters/ai-for-business-bg-1600x900.jpg",
+  pte: "/home/category-posters/pte-bg-1600x900.jpg",
 };
 // Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
 function tiltCard(event: PointerEvent<HTMLElement>) {
@@ -137,7 +137,6 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
   return (
     <section className={`${styles.section} ${styles.categorySection}`} id="subjects" aria-labelledby="subjects-title">
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
-        <p className={styles.eyebrow}>CATEGORIES</p>
         <h2 id="subjects-title">Choose <span className={styles.highlight}>Categories</span></h2>
         <p>Explore courses on SI Tutor and find the right one for your goal.</p>
         {current && (
@@ -182,16 +181,16 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
                     fill
                     sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
                   />
+                  <span className={styles.categoryPosterTitle}>
+                    {subject.slug === "robotics" ? <>AI<br />&amp; Robotics</> : subject.name}
+                  </span>
                 </span>
                 <span className={styles.categoryAction}>
                   View Courses
                   <span className={styles.categoryArrow}><Arrow size={18} /></span>
                 </span>
                 <span className={styles.categoryInfo} aria-hidden="true">
-                  <span>
-                    <strong>{subject.name}</strong>
-                    <small>{count} {count === 1 ? "course" : "courses"}</small>
-                  </span>
+                  <span><strong>{subject.name}</strong></span>
                   <span className={styles.categoryInfoGo}>Explore <Arrow size={15} /></span>
                 </span>
               </Link>

@@ -918,7 +918,7 @@
   background: #203a5e;
   color: #f4f8ff;
   font-size: 11.5px;
-  font-weight: 750;
+  font-weight: 400;
   text-align: center;
 }
 
@@ -1051,11 +1051,7 @@
 .title {
   margin-top: 8px;
   padding-bottom: .06em;
-  background: linear-gradient(100deg, #45e5f5 0%, #70b9ff 43%, #b69aff 78%, #f3a8e8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #45e5f5;
   font-size: clamp(32px, 4.2vw, 54px);
   letter-spacing: -.045em;
   line-height: 1.2;
@@ -1075,7 +1071,7 @@
   color: #ffffff;
   font-size: 15px;
   font-style: normal;
-  font-weight: 750;
+  font-weight: 400;
   line-height: 1.5;
 }
 

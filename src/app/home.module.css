@@ -519,7 +519,7 @@
   z-index: 1;
   width: 100%;
   margin: 0;
-  padding-top: clamp(40px, 5vw, 68px);
+  padding-top: clamp(12px, 1.5vw, 20px);
   padding-inline: 7vw;
   padding-bottom: clamp(48px, 7vw, 88px);
   isolation: isolate;
@@ -590,7 +590,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 24px;
-  background: #0d2c41;
+  background: #06182f;
   box-shadow: 0 24px 48px -28px #00111fb3;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
 }
@@ -607,6 +607,34 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   overflow: hidden;
+}
+
+.categoryPosterTitle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 5%;
+  max-width: 58%;
+  background: linear-gradient(105deg, #79f4ff 0%, #3edcff 48%, #ef9bff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(26px, 4.2cqw, 58px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  filter: drop-shadow(0 0 5px #42e7ffb3) drop-shadow(0 2px 8px #00142acc);
+  transform: translateY(-50%);
+}
+
+.categoryItem[data-slug="ielts"] .categoryPosterTitle,
+.categoryItem[data-slug="pte"] .categoryPosterTitle,
+.categoryItem[data-slug="hsc"] .categoryPosterTitle {
+  font-size: clamp(36px, 7cqw, 72px);
+}
+
+.categoryItem[data-slug="engineering"] .categoryPosterTitle {
+  font-size: clamp(22px, 3.5cqw, 42px);
 }
 
 /* Sized from the card so the pill stays below the artwork at every width. */
@@ -650,9 +678,9 @@
 }
 
 .categoryPoster {
-  object-fit: cover;
-  object-position: var(--focus) 50%;
-  transform: translateX(1.5%) scale(1.03);
+  object-fit: contain;
+  object-position: center;
+  transform: none;
   transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
 }
 
@@ -674,7 +702,7 @@
 
 .categoryCard:hover .categoryPoster,
 .categoryCard:focus-visible .categoryPoster {
-  transform: translateX(1.5%) scale(1.06);
+  transform: scale(1.02);
 }
 
 :global(html[data-pattern="paper"]) .categoryCard:is(:hover, :focus-visible) .categoryVisual[data-category="engineering"] .categoryPoster {
@@ -1841,9 +1869,9 @@
   transition-timing-function: cubic-bezier(.22, 1, .36, 1), ease;
 }
 
-/* ============ Set 3: shorter category images ============ */
+/* Give category cards more vertical room for their artwork and labels. */
 :global(html[data-pattern="paper"]) .categorySection .categoryVisual {
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 9;
 }
 
 /* ============ Categories: live label under the sticky title (desktop split layout only) ============ */

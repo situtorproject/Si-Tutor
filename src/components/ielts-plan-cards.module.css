@@ -17,17 +17,17 @@
 .sectionTitle {
   margin: 0 0 18px;
   color: #45e5f5;
-  font-size: clamp(24px, 2.4vw, 32px);
-  font-weight: 650;
-  letter-spacing: -.03em;
-  line-height: 1.15;
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.2;
 }
 
-.sectionTitle span { color: #45e5f5; }
+.sectionTitle span { color: inherit; }
 
 .sectionSubtitle {
   margin: -8px 0 18px;
-  color: #bdcede;
+  color: #ffffff;
   font-size: clamp(14px, 1.8vw, 19px);
   line-height: 1.5;
 }
@@ -163,7 +163,7 @@
 
 .compactCard .compactCta {
   margin: auto 0 0;
-  border: 4px solid #fff;
+  border: 2px solid #fff;
   border-radius: 999px;
   background: linear-gradient(180deg, #ffb51b 0%, #ff8500 100%);
   color: #fff;
@@ -220,6 +220,7 @@
 
 .name {
   margin: 0 10px;
+  color: #45e5f5;
   text-align: center;
   font-size: 21px;
   font-weight: 600;
@@ -246,10 +247,15 @@
 
 .unit {
   display: grid;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
+}
+
+.singlePriceRow .unit {
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .unit small {
