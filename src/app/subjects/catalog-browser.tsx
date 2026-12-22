@@ -27,7 +27,8 @@ const subjectBackgrounds: Record<string, string> = {
   business: "/catalog/ai-for-business-background.jpeg",
   pte: "/catalog/pte-background.jpeg",
 };
-const countIn = (catalog: readonly Course[], slug: string) => catalog.filter((course) => course.subjectSlug === slug).length;
+const countIn = (catalog: readonly Course[], slug: string) => catalog.filter((course) => course.subjectSlug === slug).length
+  + (slug === "ielts" ? ieltsPackages.length : slug === "pte" ? ptePackages.length : 0);
 
 const subjectStyles: Record<string, string> = {
   hsc: styles.hsc,
@@ -155,7 +156,7 @@ function SearchField({
 
 function Sidebar({ subjects, catalog, activeSlug }: { subjects: readonly Subject[]; catalog: readonly Course[]; activeSlug?: string }) {
   const links = [
-    { label: "All Courses", href: "/subjects", icon: "all", active: !activeSlug, count: catalog.length },
+    { label: "All Courses", href: "/subjects", icon: "all", active: !activeSlug, count: catalog.length + ieltsPackages.length + ptePackages.length },
     ...subjects.map((subject) => ({
       label: subject.name,
       href: `/subjects/${subject.slug}`,

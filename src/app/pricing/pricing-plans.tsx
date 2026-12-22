@@ -158,7 +158,7 @@ export function PricingPlans({ plans, subjects, courses }: { plans: Plan[]; subj
           <p className={styles.eyebrow}>PLANS & PRICING</p>
           <h1 className={styles.title}>Pricing</h1>
           <p className={styles.lead}>
-            <span>90-Day Access · Every Course</span>
+            <span>90-Day Package</span>
             <strong className={styles.pricingTagline}>Learn Smarter. Achieve More.</strong>
           </p>
         </motion.div>

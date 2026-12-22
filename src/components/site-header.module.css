@@ -104,6 +104,12 @@
   background: #ffffff20;
 }
 
+.navigation a[aria-current="page"]:hover,
+.navigation a[aria-current="page"] {
+  color: #45e5f5;
+  background: transparent;
+}
+
 .header button:disabled {
   color: #606c83;
   cursor: not-allowed;

@@ -23,6 +23,15 @@
   line-height: 1.15;
 }
 
+.sectionTitle span { color: #45e5f5; }
+
+.sectionSubtitle {
+  margin: -8px 0 18px;
+  color: #bdcede;
+  font-size: clamp(14px, 1.8vw, 19px);
+  line-height: 1.5;
+}
+
 .collectionHeading {
   display: flex;
   align-items: center;
@@ -48,9 +57,14 @@
 .collectionHeading::after { transform: rotate(180deg); }
 
 .skillsHeading {
-  margin-top: 34px;
-  padding-top: 22px;
-  border-top: 1px solid #45617c66;
+  margin-top: 10px;
+  padding-top: 0;
+}
+
+.packagesHeading {
+  margin-top: clamp(18px, 2vw, 26px);
+  margin-bottom: clamp(16px, 2vw, 22px);
+  padding-top: 0;
 }
 
 .grid {
@@ -114,11 +128,12 @@
   padding: 4px 12px;
   border: 1px solid #91eaff;
   border-radius: 999px;
-  background: linear-gradient(110deg, #24c9ed, #9872f2);
+  background: #45e5f5;
   color: #071a32;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .07em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
   line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -322,16 +337,18 @@
   margin: auto 14px 0;
 }
 
-/* Package type in the top left corner */
+/* Package label aligned to the top right */
 .tag {
   position: absolute;
   top: 16px;
-  left: 16px;
+  right: 16px;
   padding: 3px 10px;
   border-radius: 999px;
   background: linear-gradient(135deg, #3b82f6, #45e5f5);
   color: #04202e;
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .06em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
