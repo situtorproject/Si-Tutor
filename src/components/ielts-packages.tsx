@@ -40,7 +40,7 @@ export function IeltsPackages({ variant = "cards", exam = "ielts", inline = fals
           <div className={card.courseMedia}>
             <Image src={item.cover} alt="" fill sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw" />
             <span className={card.courseCategory}>{tag}</span>
-            <Image className={styles.badge} src="/home/ielts-tiles/best-value-new.png" alt="Best value" width={520} height={146} sizes="120px" />
+            <Image className={styles.badge} src="/home/ielts-tiles/best-value-final.png" alt="Best value" width={520} height={146} sizes="120px" />
           </div>
           <div className={card.courseBody}>
             <p className={card.pace}><span className={card.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>All 4 Skills in One Package</p>

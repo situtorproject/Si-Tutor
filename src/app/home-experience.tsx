@@ -338,7 +338,7 @@ function CtaBand() {
         </div>
 
         <div className={styles.promoDeal}>
-          <span className={styles.bestValue}><img className={styles.badgeArt} src="/home/ielts-tiles/best-value-new.png" alt="" aria-hidden="true" width={520} height={146} loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Zm2 15h14" /></svg><strong>Best Value</strong></span>
+          <span className={styles.bestValue}><img className={styles.badgeArt} src="/home/ielts-tiles/best-value-final.png" alt="" aria-hidden="true" width={520} height={146} loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Zm2 15h14" /></svg><strong>Best Value</strong></span>
           <h3>{ieltsPackages[0].name}</h3>
           <div className={styles.promoPrice}><strong>${ieltsPackages[0].price}</strong><span>AUD</span></div>
           <span className={styles.packageDeal}><img className={styles.badgeArt} src="/home/ielts-tiles/package-deal.webp" alt="" aria-hidden="true" width={520} height={252} loading="lazy" /><span className={styles.badgeText}>Package Deal</span></span>

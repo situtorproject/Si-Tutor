@@ -77,6 +77,8 @@ p.skillsDescription {
   right: 8px;
   width: 92px;
   height: auto;
+  transform: rotate(0deg);
+  transform-origin: center;
   filter: drop-shadow(0 3px 6px #0009);
 }
 
