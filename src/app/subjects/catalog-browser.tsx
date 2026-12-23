@@ -376,7 +376,7 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
             fill
             sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw"
           />
-          <span className={styles.courseCategory}>{subject.name}</span>
+          {subject.slug !== "pte" && <span className={styles.courseCategory}>{subject.name}</span>}
         </Link>
         <div className={styles.courseBody}>
           <Link href={`/courses/${course.slug}`} className={styles.courseInfoLink}>
