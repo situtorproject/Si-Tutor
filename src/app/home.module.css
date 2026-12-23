@@ -589,6 +589,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
+  border: 1px solid #3288c7;
   border-radius: 24px;
   background: #06182f;
   box-shadow: 0 24px 48px -28px #00111fb3;
