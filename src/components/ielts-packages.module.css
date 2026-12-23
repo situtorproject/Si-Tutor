@@ -21,6 +21,7 @@
 
 .package {
   display: flex;
+  height: 480px;
   flex-direction: column;
 }
 
@@ -118,5 +119,6 @@ p.skillsDescription {
   .package .band { margin-top: 3px; }
   .package p.focus { margin-top: 3px; }
   .package [class*="courseMeta"] { margin: 6px 0 0; }
-  .package [class*="courseFooter"] { margin-top: auto; padding-top: 12px; }
+  .package p[class*="courseBuyNowRow"] { margin-top: auto; }
+  .package p[class*="courseFooter"] { margin-top: 0; padding-top: 12px; }
 }

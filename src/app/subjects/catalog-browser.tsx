@@ -380,11 +380,11 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
           <p className={styles.pace}><span className={styles.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>{subjectTaglines[subject.slug] ?? "Complete at Your Own Pace"}</p>
           <h2>{course.title}</h2>
           <p className={styles.courseDescription}>{course.description}</p>
-          <ul className={`${styles.courseMeta} ${styles.courseMetaWithBuyNow}`} aria-label="Course information">
+          <ul className={styles.courseMeta} aria-label="Course information">
             <li><CatalogIcon name="book" size={14} />{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>
             <li><CatalogIcon name="check" size={14} />90 days access</li>
-            <li className={styles.courseBuyNowMeta}><CatalogIcon name="cart" size={14} /><span>Buy. Now</span></li>
           </ul>
+          <p className={styles.courseBuyNowRow}><span className={styles.courseBuyNowButton}><span className={styles.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Buy Now</span></p>
           <p className={styles.courseFooter}>
             <span className={styles.footerPrice}>{formatCoursePrice(course.price).replace(" AUD", "")} <span className={styles.aud}>AUD</span></span>
             <span className={styles.details}>View details <CatalogIcon name="arrow" size={14} /></span>
