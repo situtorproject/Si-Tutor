@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
   if (!user) return NextResponse.json({ error: "Please log in again." }, { status: 401 });
 
   try {
-    const body = await request.json() as { plan?: string; slugs?: unknown; method?: string; exam?: string; packageSlug?: string };
+    const body = await request.json() as { plan?: string; slugs?: unknown; packages?: unknown; method?: string; exam?: string; packageSlug?: string };
     const plan = (["single", "bundle", "all-access", "cart", "package"].includes(body.plan ?? "") ? body.plan : "single") as PlanKind;
     const method = methods[body.method ?? ""] ?? "Stripe";
     const catalog = await getPublicCourses();
@@ -54,8 +54,24 @@ export async function POST(request: NextRequest) {
         price: index === packageCourses.length - 1 ? Math.round((total - share * (packageCourses.length - 1)) * 100) / 100 : share,
       }));
     } else if (plan === "cart") {
-      if (chosen.length < 1 || chosen.length > 20) return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
+      const packageSelections = Array.isArray(body.packages) ? body.packages.filter((entry): entry is { exam: "pte" | "ielts"; slug: string } =>
+        typeof entry === "object" && entry !== null && "exam" in entry && "slug" in entry &&
+        ((entry as { exam?: unknown }).exam === "pte" || (entry as { exam?: unknown }).exam === "ielts") && typeof (entry as { slug?: unknown }).slug === "string",
+      ) : [];
+      if (chosen.length + packageSelections.length < 1 || chosen.length + packageSelections.length > 20) return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
       items = chosen.map((course) => ({ slug: course.slug, title: course.title, price: course.price }));
+      for (const selection of packageSelections) {
+        const packages = selection.exam === "pte" ? ptePackages : ieltsPackages;
+        const selectedPackage = packages.find((item) => item.slug === selection.slug);
+        const packageCourses = catalog.filter((course) => course.subjectSlug === selection.exam);
+        if (!selectedPackage || packageCourses.length !== 4) return NextResponse.json({ error: "A course package in your cart is unavailable." }, { status: 400 });
+        const share = Math.round((selectedPackage.price / packageCourses.length) * 100) / 100;
+        items.push(...packageCourses.map((course, index) => ({
+          slug: course.slug,
+          title: `${selectedPackage.name} · ${course.title}`,
+          price: index === packageCourses.length - 1 ? Math.round((selectedPackage.price - share * (packageCourses.length - 1)) * 100) / 100 : share,
+        })));
+      }
       total = Math.round(items.reduce((sum, item) => sum + item.price, 0) * 100) / 100;
     } else {
       total = getPlan("all-access")!.price;

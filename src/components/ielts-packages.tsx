@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import card from "@/app/subjects/catalog.module.css";
 import { CatalogIcon } from "@/components/catalog-shell";
+import { PackageBuyButton } from "@/components/package-buy-button";
 import { resetPricingCardTilt, tiltPricingCard } from "@/components/pricing-card-tilt";
 import { formatCoursePrice, type Course } from "@/lib/catalog";
 import { ieltsPackages, ptePackages } from "@/lib/plans";
@@ -32,6 +33,10 @@ function PackageSkills({ className }: { className: string }) {
 /** The four packages for an exam. They use the course card styles, so both kinds of card stay the same. */
 export function IeltsPackages({ variant = "cards", exam = "ielts", inline = false, courses = [] }: { variant?: "cards" | "plans"; exam?: Exam; inline?: boolean; courses?: readonly Course[] }) {
   if (variant === "plans") return <PlanCards exam={exam} courses={courses} />;
+  return <PackageCards exam={exam} inline={inline} />;
+}
+
+function PackageCards({ exam, inline }: { exam: Exam; inline: boolean }) {
   const { label, tag, Unit, packages } = exams[exam];
   const packageCards = packages.map((item) => {
     const CardWrapper = inline ? "article" : "li";
@@ -52,7 +57,7 @@ export function IeltsPackages({ variant = "cards", exam = "ielts", inline = fals
               <li><CatalogIcon name="book" size={14} />4 lessons</li>
               <li><CatalogIcon name="check" size={14} />90 days access</li>
             </ul>
-            <p className={card.courseBuyNowRow}><span className={card.courseBuyNowButton}><span className={card.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Buy Now</span></p>
+            <p className={card.courseBuyNowRow}><PackageBuyButton exam={exam} slug={item.slug} /></p>
             <p className={card.courseFooter}>
               <span className={card.footerPrice}>{formatCoursePrice(item.price).replace(" AUD", "")} <span className={card.aud}>AUD</span></span>
               <span className={card.details}>View details <CatalogIcon name="arrow" size={14} /></span>

@@ -6,6 +6,7 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNod
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
+import { presentCartAddResult, useCart } from "@/components/cart-store";
 import { formatCoursePrice, subjectTaglines, type Course, type Subject } from "@/lib/catalog";
 
 import { IeltsPackages } from "@/components/ielts-packages";
@@ -333,6 +334,7 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
 }
 
 function CourseCard({ course, subject, index }: { course: Course; subject: Subject; index: number }) {
+  const cart = useCart();
   function updateCardEdgeGlow(event: ReactPointerEvent<HTMLElement>) {
     const card = event.currentTarget;
     const bounds = card.getBoundingClientRect();
@@ -366,8 +368,8 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.5, ease, delay: Math.min(index, 8) * 0.05 }}
     >
-      <Link href={`/courses/${course.slug}`} className={styles.courseLink}>
-        <div className={styles.courseMedia}>
+      <div className={styles.courseLink}>
+        <Link href={`/courses/${course.slug}`} className={styles.courseMedia} aria-label={`View ${course.title}`}>
           <Image
             src={course.cover}
             alt=""
@@ -375,22 +377,24 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
             sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw"
           />
           <span className={styles.courseCategory}>{subject.name}</span>
-        </div>
+        </Link>
         <div className={styles.courseBody}>
-          <p className={styles.pace}><span className={styles.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>{subjectTaglines[subject.slug] ?? "Complete at Your Own Pace"}</p>
-          <h2>{course.title}</h2>
-          <p className={styles.courseDescription}>{course.description}</p>
-          <ul className={styles.courseMeta} aria-label="Course information">
-            <li><CatalogIcon name="book" size={14} />{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>
-            <li><CatalogIcon name="check" size={14} />90 days access</li>
-          </ul>
-          <p className={styles.courseBuyNowRow}><span className={styles.courseBuyNowButton}><span className={styles.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Buy Now</span></p>
+          <Link href={`/courses/${course.slug}`} className={styles.courseInfoLink}>
+            <p className={styles.pace}><span className={styles.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>{subjectTaglines[subject.slug] ?? "Complete at Your Own Pace"}</p>
+            <h2>{course.title}</h2>
+            <p className={styles.courseDescription}>{course.description}</p>
+            <ul className={styles.courseMeta} aria-label="Course information">
+              <li><CatalogIcon name="book" size={14} />{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>
+              <li><CatalogIcon name="check" size={14} />90 days access</li>
+            </ul>
+          </Link>
+          <p className={styles.courseBuyNowRow}><button type="button" className={styles.courseBuyNowButton} onClick={() => presentCartAddResult(cart.add(course.slug), course.slug)}><span className={styles.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Buy Now</button></p>
           <p className={styles.courseFooter}>
             <span className={styles.footerPrice}>{formatCoursePrice(course.price).replace(" AUD", "")} <span className={styles.aud}>AUD</span></span>
-            <span className={styles.details}>View details <CatalogIcon name="arrow" size={14} /></span>
+            <Link href={`/courses/${course.slug}`} className={styles.details}>View details <CatalogIcon name="arrow" size={14} /></Link>
           </p>
         </div>
-      </Link>
+      </div>
     </motion.article>
   );
 }

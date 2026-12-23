@@ -18,7 +18,7 @@ export function CartCheckout() {
   const [method, setMethod] = useState<(typeof methods)[number]>("Stripe (card)");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState<string[] | null>(null);
+  const [done, setDone] = useState<number | null>(null);
 
   if (done) {
     return (
@@ -26,7 +26,7 @@ export function CartCheckout() {
         <div className={`${styles.panel} ${styles.success}`} role="status">
           <span className={styles.tick} aria-hidden="true">✓</span>
           <h2>Payment successful</h2>
-          <p>{done.length} {done.length === 1 ? "course is" : "courses are"} unlocked for 90 days. This was an example checkout, so no money was charged.</p>
+          <p>{done} {done === 1 ? "cart item was" : "cart items were"} unlocked for 90 days. This was an example checkout, so no money was charged.</p>
           <Link href="/my-courses" className={styles.checkout}>Go to My Learning <span aria-hidden="true">→</span></Link>
         </div>
       </div>
@@ -38,13 +38,14 @@ export function CartCheckout() {
     setBusy(true);
     setError("");
     try {
-      const slugs = cart.items.map((course) => course.slug);
-      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "cart", slugs, method }) });
+      const slugs = cart.items.filter((item) => item.kind === "course").map((item) => item.slug);
+      const packages = cart.items.filter((item) => item.kind === "package").map((item) => ({ exam: item.exam, slug: item.slug }));
+      const response = await fetch("/api/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ plan: "cart", slugs, packages, method }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error ?? "We could not complete the order.");
       cart.clear();
       await reload();
-      setDone(slugs);
+      setDone(cart.count);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not complete the order.");
     } finally {
@@ -55,7 +56,7 @@ export function CartCheckout() {
   return (
     <div className={styles.page}>
       <h1>Your cart</h1>
-      <p>{cart.count ? `${cart.count} ${cart.count === 1 ? "course" : "courses"} ready to unlock for 90 days.` : "You have not added any courses yet."}</p>
+      <p>{cart.count ? `${cart.count} ${cart.count === 1 ? "item" : "items"} ready to unlock for 90 days.` : "You have not added any courses yet."}</p>
 
       {cart.count === 0 ? (
         <div className={`${styles.panel} ${styles.success}`}>
@@ -67,17 +68,17 @@ export function CartCheckout() {
       ) : (
         <div className={styles.layout}>
           <section className={styles.panel} aria-label="Courses in your cart">
-            <h2>Courses</h2>
+            <h2>Cart items</h2>
             <ul className={styles.pageList}>
-              {cart.items.map((course) => (
-                <li key={course.slug}>
-                  <Link href={`/courses/${course.slug}`} className={styles.thumb}><Image src={course.cover} alt="" width={110} height={82} /></Link>
+              {cart.items.map((item) => (
+                <li key={item.id}>
+                  <Link href={item.kind === "course" ? `/courses/${item.slug}` : `/pricing/checkout/package/${item.exam}/${item.slug}`} className={styles.thumb}><Image src={item.cover} alt="" width={110} height={82} /></Link>
                   <div>
-                    <Link href={`/courses/${course.slug}`} className={styles.itemTitle}>{course.title}</Link>
-                    <small>{(access.purchases[course.slug] ?? 0) > access.now ? "Already active · access will be extended" : "90 days access"}</small>
+                    <Link href={item.kind === "course" ? `/courses/${item.slug}` : `/pricing/checkout/package/${item.exam}/${item.slug}`} className={styles.itemTitle}>{item.title}</Link>
+                    <small>{item.kind === "course" && (access.purchases[item.slug] ?? 0) > access.now ? "Already active · access will be extended" : "90 days access"}</small>
                   </div>
-                  <strong>{formatCoursePrice(course.price)}</strong>
-                  <button type="button" className={styles.remove} aria-label={`Remove ${course.title}`} onClick={() => cart.remove(course.slug)}>
+                  <strong>{formatCoursePrice(item.price)}</strong>
+                  <button type="button" className={styles.remove} aria-label={`Remove ${item.title}`} onClick={() => cart.remove(item.id)}>
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3" /></svg>
                   </button>
                 </li>
@@ -87,7 +88,7 @@ export function CartCheckout() {
 
           <aside className={styles.panel} aria-label="Order summary">
             <h2>Order summary</h2>
-            <p className={styles.row}><span>Courses ({cart.count})</span><strong>{formatCoursePrice(cart.total)}</strong></p>
+            <p className={styles.row}><span>Items ({cart.count})</span><strong>{formatCoursePrice(cart.total)}</strong></p>
             <p className={`${styles.row} ${styles.totalRow}`}><span>Total</span><strong>{formatCoursePrice(cart.total)}</strong></p>
 
             {!user ? (
