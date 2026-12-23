@@ -48,9 +48,10 @@ export function IeltsPackages({ variant = "cards", exam = "ielts", inline = fals
             <PackageSkills className={card.courseDescription} />
             <p className={styles.band}>Target {Unit.toLowerCase()} <strong>{item.band}</strong></p>
             <p className={`${card.courseDescription} ${styles.focus}`}>{item.focus}</p>
-            <ul className={card.courseMeta} aria-label="Package information">
+            <ul className={`${card.courseMeta} ${card.courseMetaWithBuyNow}`} aria-label="Package information">
               <li><CatalogIcon name="book" size={14} />4 lessons</li>
               <li><CatalogIcon name="check" size={14} />90 days access</li>
+              <li className={card.courseBuyNowMeta}><CatalogIcon name="cart" size={14} /><span>Buy. Now</span></li>
             </ul>
             <p className={card.courseFooter}>
               <span className={card.footerPrice}>{formatCoursePrice(item.price).replace(" AUD", "")} <span className={card.aud}>AUD</span></span>
