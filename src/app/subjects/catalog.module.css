@@ -976,18 +976,18 @@
   min-height: 22px;
   margin-top: 8px;
   margin-bottom: 8px;
-  color: #ffd23f;
+  color: #ff9f1c;
 }
 .courseBuyNowButton {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 2px 9px 2px 5px;
-  border: 1px solid #ffe58a;
+  border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe16a, #ffc52f);
+  background: linear-gradient(180deg, #ff9f1c 0%, #f26a00 100%);
   box-shadow: 0 4px 12px #0003, inset 0 1px 0 #fff9;
-  color: #10213b;
+  color: #fff;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -997,12 +997,14 @@
 }
 .courseBuyNowButton:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
+  background: linear-gradient(180deg, #ffb13d 0%, #ff7a0a 100%);
+  filter: none;
   box-shadow: 0 7px 16px #0004, inset 0 1px 0 #fff;
 }
 .courseBuyNowButton:active {
   transform: translateY(1px) scale(.96);
-  filter: brightness(.96);
+  background: #d95700;
+  filter: none;
   box-shadow: inset 0 2px 5px #0003;
 }
 .courseBuyNowButton:focus-visible {
@@ -1016,11 +1018,11 @@
   flex: none;
   place-items: center;
   border-radius: 0;
-  color: #10213b;
+  color: #fff;
   background: transparent;
   box-shadow: none;
 }
-.courseBuyNowIcon svg { color: #10213b; }
+.courseBuyNowIcon svg { color: #fff; }
 .courseBuyNowRow + .courseFooter { margin-top: 0; }
 
 .courseFooter {
@@ -1611,7 +1613,7 @@ li.courseCard > .courseMedia {
   align-items: center;
   gap: 9px;
   margin: 2px 0 8px;
-  color: #ffd23f;
+  color: #ff9f1c;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
@@ -1624,9 +1626,9 @@ li.courseCard > .courseMedia {
   flex: none;
   place-items: center;
   border-radius: 7px;
-  color: #ffd23f;
-  background: #ffd23f26;
-  box-shadow: inset 0 0 0 1px #ffd23f40;
+  color: #ff9f1c;
+  background: #f26a001a;
+  box-shadow: inset 0 0 0 1px #f26a0066;
 }
 .courseCard .courseBody h2 {
   background: none;

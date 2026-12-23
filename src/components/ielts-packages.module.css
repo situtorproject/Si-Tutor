@@ -71,16 +71,48 @@ p.skillsDescription {
   content: "";
 }
 
-/* Best value image badge in the top-right corner. */
-.package .badge {
+.package[data-best-value] {
+  overflow: visible;
+  border: 1px solid #ffd23f;
+  box-shadow: 0 0 0 1px #ffd23f36, 0 0 24px #ffd23f4d, 0 16px 36px -30px #000c;
+}
+
+.package[data-best-value]::after {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 92px;
-  height: auto;
-  transform: rotate(0deg);
-  transform-origin: center;
-  filter: drop-shadow(0 3px 6px #0009);
+  z-index: 2;
+  inset: -5px;
+  padding: 2px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #fff2a6 0%, #ffc929 22%, #ffe578 48%, #bd7900 76%, #fff0a0 100%);
+  content: "";
+  filter: drop-shadow(0 0 5px #ffc929b3);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.bestValueBanner {
+  position: absolute;
+  z-index: 3;
+  top: -14px;
+  left: 50%;
+  padding: 5px 14px;
+  border: 1px solid #ffe58a;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe16a, #f6b900);
+  box-shadow: 0 4px 12px #0008, inset 0 1px 0 #fff9;
+  color: #10213b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.package[data-best-value]:hover {
+  box-shadow: 0 0 0 1px #ffd23f80, 0 0 34px #ffd23f70, 0 26px 50px -30px #000c;
 }
 
 .package .courseCategory {
