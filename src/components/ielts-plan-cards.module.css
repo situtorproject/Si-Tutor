@@ -24,6 +24,7 @@
 }
 
 .sectionTitle span { color: inherit; }
+.sectionTitle .examName { color: #fff; }
 
 .sectionSubtitle {
   margin: -8px 0 18px;

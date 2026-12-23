@@ -1,4 +1,4 @@
-import { Bot, Briefcase, CircuitBoard, Languages, type LucideIcon } from "lucide-react";
+import { Bot, Briefcase, CircuitBoard, Languages, ShoppingCart, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 import styles from "./catalog-shell.module.css";
@@ -8,6 +8,7 @@ const subjectIcons: Partial<Record<string, LucideIcon>> = {
   robotics: Bot,
   business: Briefcase,
   pte: Languages,
+  cart: ShoppingCart,
 };
 
 export function CatalogIcon({ name, size = 18 }: { name: string; size?: number }) {

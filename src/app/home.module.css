@@ -612,7 +612,7 @@
 .categoryPosterTitle {
   position: absolute;
   z-index: 1;
-  top: 50%;
+  top: 25%;
   left: 5%;
   max-width: 58%;
   background: linear-gradient(105deg, #79f4ff 0%, #3edcff 48%, #ef9bff 100%);
@@ -623,7 +623,8 @@
   font-weight: 800;
   letter-spacing: -.04em;
   line-height: 1.05;
-  filter: drop-shadow(0 0 5px #42e7ffb3) drop-shadow(0 2px 8px #00142acc);
+  -webkit-text-stroke: .35px #061a36;
+  filter: drop-shadow(0 1px 2px #001020) drop-shadow(0 0 5px #42e7ffcc) drop-shadow(0 3px 8px #00142a);
   transform: translateY(-50%);
 }
 

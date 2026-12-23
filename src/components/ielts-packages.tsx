@@ -78,7 +78,7 @@ function PlanCards({ exam, courses }: { exam: Exam; courses: readonly Course[] }
   return (
     <section id={`${exam}-packages`} className={plan.packages} aria-labelledby={`${exam}-packages-title`}>
       <header className={plan.sectionHeader}>
-        <h2 id={`${exam}-packages-title`} className={plan.sectionTitle}>{label} <span>Pricing</span></h2>
+        <h2 id={`${exam}-packages-title`} className={plan.sectionTitle}><span className={plan.examName}>{label}</span> <span>Pricing</span></h2>
         <p className={plan.sectionSubtitle}>90 days access One-time payment</p>
       </header>
       {courses.length > 0 && <h3 className={`${plan.collectionHeading} ${plan.skillsHeading}`}>Single Skill Courses</h3>}
