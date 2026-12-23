@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useAuth } from "@/components/auth-provider";
 import { useCart } from "@/components/cart-store";
 import { useDemoAccess } from "@/components/course-access";
@@ -19,6 +20,7 @@ export function CartCheckout() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState<number | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   if (done) {
     return (
@@ -68,7 +70,13 @@ export function CartCheckout() {
       ) : (
         <div className={styles.layout}>
           <section className={styles.panel} aria-label="Courses in your cart">
-            <h2>Cart items</h2>
+            <div className={styles.cartItemsHeading}>
+              <h2>Cart items</h2>
+              <button type="button" className={styles.pageClearButton} aria-haspopup="dialog" onClick={() => setConfirmClear(true)}>
+                Clear Cart
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" /></svg>
+              </button>
+            </div>
             <ul className={styles.pageList}>
               {cart.items.map((item) => (
                 <li key={item.id}>
@@ -115,6 +123,24 @@ export function CartCheckout() {
           </aside>
         </div>
       )}
+
+      <AnimatePresence>
+        {confirmClear && (
+          <motion.div className={styles.pageClearLayer} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .2 }} onClick={() => setConfirmClear(false)}>
+            <motion.section className={styles.clearConfirm} role="alertdialog" aria-modal="true" aria-labelledby="page-clear-cart-title" aria-describedby="page-clear-cart-description" initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .97 }} transition={{ duration: .24, ease: [.22, 1, .36, 1] }} onClick={(event) => event.stopPropagation()}>
+              <span className={styles.clearConfirmIcon} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" /></svg>
+              </span>
+              <h3 id="page-clear-cart-title">Clear your cart?</h3>
+              <p id="page-clear-cart-description">This will remove all {cart.count} {cart.count === 1 ? "item" : "items"} from your cart.</p>
+              <div className={styles.clearConfirmActions}>
+                <button type="button" className={styles.cancelClear} autoFocus onClick={() => setConfirmClear(false)}>Keep items</button>
+                <button type="button" className={styles.confirmClear} onClick={() => { cart.clear(); setConfirmClear(false); }}>Clear cart</button>
+              </div>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

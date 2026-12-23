@@ -587,10 +587,12 @@
   gap: 18px;
   overflow: hidden;
   padding: 22px 24px;
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--test-line, #24465f));
+  border: 1.5px solid #32b9f2;
+  border-top-width: 1px;
+  border-left-width: 1px;
   border-radius: 24px;
   background: var(--tone);
-  box-shadow: 0 16px 36px -30px #000000cc;
+  box-shadow: 0 0 0 1px #45e5f52b, 0 0 12px #149dd922, 0 16px 36px -30px #000000cc;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .3s;
 }
 
@@ -599,20 +601,6 @@
   object-fit: cover;
   object-position: right center;
   transition: transform .7s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* Keeps the text readable over the illustrated scene */
-.subjectShade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--tone) 82%, transparent) 0%,
-    color-mix(in srgb, var(--tone) 65%, transparent) 35%,
-    color-mix(in srgb, var(--tone) 28%, transparent) 65%,
-    transparent 85%
-  );
 }
 
 .engineering .subjectBg {
@@ -624,19 +612,20 @@
 }
 
 .engineering .subjectCard h2 {
-  color: #172554;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
 
 .engineering .subjectCard p {
-  color: #334155;
+  color: #fff;
   font-weight: 550;
 }
 
 .subjectCard:hover,
 .subjectCard:focus-visible {
   transform: translateY(-5px);
-  border-color: var(--accent);
-  box-shadow: 0 26px 50px -30px #000000cc;
+  border-color: #72f1ff;
+  box-shadow: 0 0 0 2px #45e5f557, 0 0 25px #45e5f55c, 0 26px 50px -30px #000000cc;
 }
 
 .subjectCard:hover .subjectBg {
@@ -654,11 +643,8 @@
 
 
 .subjectCard h2 {
-  color: transparent;
-  background: linear-gradient(100deg, #172554 0%, var(--accent) 78%, color-mix(in srgb, var(--accent) 68%, #a855f7) 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 700;
   letter-spacing: -.03em;
@@ -667,7 +653,7 @@
 
 .subjectCard p {
   margin-top: 8px;
-  color: #334155;
+  color: #fff;
   font-size: 13.5px;
   font-weight: 550;
   line-height: 1.5;
@@ -677,35 +663,25 @@
 .viewCourses {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   align-self: flex-start;
-  padding: 10px 18px 10px 14px;
+  padding: 11px 18px;
   border-radius: 999px;
-  background: #ffffff;
-  color: #075985;
+  border: 1px solid #8cf4ff9c;
+  background: linear-gradient(105deg, #63eaff 0%, #3dddec 56%, #35d7e8 100%);
+  color: #06243d;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 18px -12px #000000cc;
-  backdrop-filter: blur(6px);
-  transition: background .25s, color .25s, gap .25s;
-}
-
-.viewCourses i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #0284c7;
-  transition: background .25s;
+  box-shadow: 0 8px 20px -10px #020817cc, 0 0 17px #45e5f54d, inset 0 1px 0 #ffffff91;
+  transition: background .25s, color .25s, gap .25s, box-shadow .25s, transform .25s;
 }
 
 .subjectCard:is(:hover, :focus-visible) .viewCourses {
-  gap: 12px;
-  background: #e0f2fe;
-  color: #075985;
-}
-
-.subjectCard:is(:hover, :focus-visible) .viewCourses i {
-  background: #0284c7;
+  gap: 13px;
+  background: linear-gradient(105deg, #8af2ff 0%, #55e7f3 56%, #4adfea 100%);
+  color: #041b31;
+  box-shadow: 0 10px 24px -9px #020817dd, 0 0 23px #45e5f577, inset 0 1px 0 #ffffffb3;
+  transform: translateY(-1px);
 }
 
 /* ─────────── Course list ─────────── */
@@ -987,34 +963,49 @@
 .courseBuyNowRow {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
   min-height: 22px;
   margin-top: 8px;
   margin-bottom: 8px;
   color: #ff9f1c;
 }
+.courseBuyNowRow > .courseBuyNowButton { flex: 1 1 0; min-width: 0; justify-content: center; }
+.packageBuyActions { display: flex; flex: 1; justify-content: flex-end; gap: 8px; }
+.packageBuyActions > .courseBuyNowButton { flex: 1 1 0; min-width: 0; justify-content: center; }
 .courseBuyNowButton {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 2px 9px 2px 5px;
+  gap: 4px;
+  min-height: 30px;
+  padding: 2px 5px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, #ff9f1c 0%, #f26a00 100%);
   box-shadow: 0 4px 12px #0003, inset 0 1px 0 #fff9;
   color: #fff;
-  font-size: 13.5px;
+  font-size: clamp(11px, .8vw, 13px);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition: transform .18s cubic-bezier(.2, .8, .2, 1), filter .18s ease, box-shadow .18s ease;
 }
+.courseBuyNowButton[data-action="add-to-cart"] {
+  background: linear-gradient(180deg, #54eaff 0%, #18bfdc 100%);
+  box-shadow: 0 4px 12px #0003, 0 0 12px #45e5f52b, inset 0 1px 0 #ffffffa8;
+  color: #06243d;
+}
 .courseBuyNowButton:hover {
   transform: translateY(-2px);
   background: linear-gradient(180deg, #ffb13d 0%, #ff7a0a 100%);
   filter: none;
   box-shadow: 0 7px 16px #0004, inset 0 1px 0 #fff;
+}
+.courseBuyNowButton[data-action="add-to-cart"]:hover {
+  background: linear-gradient(180deg, #83f2ff 0%, #38d7ed 100%);
+  box-shadow: 0 7px 16px #0004, 0 0 17px #45e5f559, inset 0 1px 0 #fff;
 }
 .courseBuyNowButton:active {
   transform: translateY(1px) scale(.96);
@@ -1028,8 +1019,8 @@
 }
 .courseBuyNowIcon {
   display: grid;
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 24px;
   flex: none;
   place-items: center;
   border-radius: 0;

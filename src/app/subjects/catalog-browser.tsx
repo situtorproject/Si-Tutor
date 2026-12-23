@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
@@ -19,14 +20,14 @@ import styles from "./catalog.module.css";
 const ease = [0.22, 1, 0.36, 1] as const;
 // Wide illustrated backgrounds prepared for each category (pastel on the left, scene on the right).
 const subjectBackgrounds: Record<string, string> = {
-  hsc: "/catalog/hsc-classroom-background.png",
-  ielts: "/catalog/ielts-category-background.png",
-  robotics: "/catalog/robotics-category-background.png",
-  mathematics: "/catalog/mathematics-category-background.png",
-  citizenship: "/catalog/citizenship-category-background.png",
-  engineering: "/catalog/engineering-short-courses-neon.png",
-  business: "/catalog/ai-for-business-background.jpeg",
-  pte: "/catalog/pte-background.jpeg",
+  hsc: "/catalog/CoursesCovers/hsc-cover.jpg",
+  ielts: "/catalog/CoursesCovers/ielts-cover.jpg",
+  robotics: "/catalog/CoursesCovers/ai%26robotics-cover.jpg",
+  mathematics: "/catalog/CoursesCovers/university-stem-cover.jpg",
+  citizenship: "/catalog/CoursesCovers/australian-citizenship-cover.jpg",
+  engineering: "/catalog/CoursesCovers/engineering%26technology-cover.jpg",
+  business: "/catalog/CoursesCovers/ai-for-business-cover.jpg",
+  pte: "/catalog/CoursesCovers/pte-cover.jpg",
 };
 const countIn = (catalog: readonly Course[], slug: string) => catalog.filter((course) => course.subjectSlug === slug).length
   + (slug === "ielts" ? ieltsPackages.length : slug === "pte" ? ptePackages.length : 0);
@@ -311,13 +312,11 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 520px"
                   />
-                  <span className={styles.subjectShade} aria-hidden="true" />
                   <span className={styles.subjectText}>
                     <h2>{subject.name}</h2>
                     <p>{subject.description}</p>
                   </span>
                   <span className={styles.viewCourses}>
-                    <i aria-hidden="true" />
                     View Courses <CatalogIcon name="arrow" size={15} />
                     <span className="sr-only"> ({countIn(catalog, subject.slug)} courses)</span>
                   </span>
@@ -335,6 +334,15 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
 
 function CourseCard({ course, subject, index }: { course: Course; subject: Subject; index: number }) {
   const cart = useCart();
+  const router = useRouter();
+  function buyNow() {
+    const result = cart.add(course.slug);
+    if (result === "full") {
+      presentCartAddResult(result, course.slug);
+      return;
+    }
+    router.push("/cart");
+  }
   function updateCardEdgeGlow(event: ReactPointerEvent<HTMLElement>) {
     const card = event.currentTarget;
     const bounds = card.getBoundingClientRect();
@@ -388,7 +396,10 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
               <li><CatalogIcon name="check" size={14} />90 days access</li>
             </ul>
           </Link>
-          <p className={styles.courseBuyNowRow}><button type="button" className={styles.courseBuyNowButton} onClick={() => presentCartAddResult(cart.add(course.slug), course.slug)}><span className={styles.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Buy Now</button></p>
+          <div className={styles.courseBuyNowRow}>
+            <button type="button" className={styles.courseBuyNowButton} data-action="add-to-cart" onClick={() => presentCartAddResult(cart.add(course.slug), course.slug)}><span className={styles.courseBuyNowIcon}><CatalogIcon name="cart" size={16} /></span>Add to Cart</button>
+            <button type="button" className={styles.courseBuyNowButton} data-action="buy-now" onClick={buyNow}><span className={styles.courseBuyNowIcon}><CatalogIcon name="tag" size={16} /></span>Buy Now</button>
+          </div>
           <p className={styles.courseFooter}>
             <span className={styles.footerPrice}>{formatCoursePrice(course.price).replace(" AUD", "")} <span className={styles.aud}>AUD</span></span>
             <Link href={`/courses/${course.slug}`} className={styles.details}>View details <CatalogIcon name="arrow" size={14} /></Link>

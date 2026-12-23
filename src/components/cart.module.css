@@ -325,9 +325,41 @@
 .addButton[data-in-cart] { color: #fff; border-color: #1fb8c8; background: #1fb8c8; }
 
 /* Cart page */
-.page { width: min(1100px, 100% - 32px); margin: 0 auto; padding: 34px 0 90px; color: #fff; }
+.page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: calc(100vh - 72px);
+  /* The shared footer has a 56px top margin; let the cart background continue
+     through that space so there is no exposed strip at the bottom of the page. */
+  margin: 0 0 -56px;
+  padding: 34px max(16px, calc((100% - 1100px) / 2)) 90px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, #0b1429 0%, #10213b 48%, #1a3150 100%);
+}
+.page::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    linear-gradient(#45e5f50a 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, #45e5f50a 1px, transparent 1px) 0 0 / 64px 64px,
+    conic-gradient(at 64px 64px, transparent 75%, #ffffff06 0) 64px 64px / 320px 192px,
+    conic-gradient(at 64px 64px, transparent 75%, #0000000a 0) 192px 0 / 448px 256px;
+  mask-image: linear-gradient(180deg, #000 15%, #000 60%, transparent 100%);
+  pointer-events: none;
+  content: "";
+}
+.page > * { position: relative; z-index: 1; }
 .page h1 { margin: 0 0 6px; font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -.02em; }
 .page > p { margin: 0 0 26px; color: #ffffffb3; }
+.cartItemsHeading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.cartItemsHeading h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.pageClearButton { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 8px; padding: 0 13px; border: 1px solid #ff9aa84d; border-radius: 12px; color: #ffb0ba; background: #ff829510; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: color .18s, border-color .18s, background .18s, transform .18s; }
+.pageClearButton:hover { transform: translateY(-1px); border-color: #ff9aa8a6; color: #fff; background: #e34d6a2b; }
+.pageClearButton:focus-visible { outline: 3px solid #45e5f5; outline-offset: 3px; }
+.pageClearLayer { position: fixed; z-index: 220; inset: 0; display: grid; place-items: center; padding: 24px; background: #020817b8; backdrop-filter: blur(7px); }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
 .panel { padding: 22px; border: 1px solid #45e5f533; border-radius: 22px; background: linear-gradient(165deg, #142746, #1d3a63); }
 .panel h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; }

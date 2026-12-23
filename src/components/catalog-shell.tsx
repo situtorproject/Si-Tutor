@@ -31,6 +31,7 @@ export function CatalogIcon({ name, size = 18 }: { name: string; size?: number }
     arrow: <path d="M4 12h15m-5-5 5 5-5 5"/>,
     chevron: <path d="m9 6 6 6-6 6"/>,
     check: <path d="m5 12 4 4L19 6"/>,
+    tag: <><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l3.59-3.59a2 2 0 0 0 0-2.59Z"/><circle cx="7.5" cy="6.5" r=".75"/></>,
   };
 
   return (
