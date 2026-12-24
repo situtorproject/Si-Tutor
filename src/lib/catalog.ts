@@ -42,14 +42,14 @@ export type Course = {
 };
 
 export const subjects: Subject[] = [
-  { slug: "ielts", name: "IELTS", description: "Listening, Reading, Writing, Speaking.", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "ielts" },
-  { slug: "pte", name: "PTE", description: "Speaking, Writing, Reading and Listening practice for the PTE Academic test.", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "pte" },
-  { slug: "hsc", name: "HSC", description: "Mathematics, Physics, Chemistry, Biology, English and more.", image: "/home/hsc.jpg", color: "#e1f5fc", icon: "hsc" },
-  { slug: "mathematics", name: "University STEM", description: "Calculus, Algebra, Statistics, Discrete Maths, Linear Algebra and more.", image: "/home/mathematics.jpg", color: "#e5f8f3", icon: "mathematics" },
-  { slug: "robotics", name: "AI & Robotics", description: "AI, Programming, Robotics, Computer Science.", image: "/home/robotics.jpg", color: "#f0ebfd", icon: "robotics" },
-  { slug: "business", name: "AI for Business", description: "AI tools, automation and data-driven decisions for modern business.", image: "/home/robotics.jpg", color: "#e8f0fe", icon: "business" },
-  { slug: "engineering", name: "Engineering & Technology", description: "CCTV security cameras, alarm systems, intercom systems and smart home automation.", image: "/catalog/engineering-short-courses-neon.png", color: "#1887ec", icon: "engineering" },
-  { slug: "citizenship", name: "Australian Citizenship", description: "Test practice, key topics, Australian values, laws and more.", image: "/home/citizenship.jpg", color: "#fdf8e7", icon: "citizenship" },
+  { slug: "ielts", name: "IELTS", description: "Comprehensive IELTS preparation for Listening, Reading, Writing and Speaking", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "ielts" },
+  { slug: "pte", name: "PTE", description: "Comprehensive PTE Academic preparation for Speaking, Writing, Reading and Listening", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "pte" },
+  { slug: "hsc", name: "HSC", description: "Comprehensive HSC preparation in Mathematics, Physics, Chemistry, Biology, English and more", image: "/home/hsc.jpg", color: "#e1f5fc", icon: "hsc" },
+  { slug: "mathematics", name: "University STEM", description: "University-level courses in Calculus, Algebra, Statistics, Discrete Mathematics and Linear Algebra", image: "/home/mathematics.jpg", color: "#e5f8f3", icon: "mathematics" },
+  { slug: "robotics", name: "AI & Robotics", description: "Explore Artificial Intelligence, Programming, Robotics and Computer Science", image: "/home/robotics.jpg", color: "#f0ebfd", icon: "robotics" },
+  { slug: "business", name: "AI for Business", description: "Explore AI tools, business automation and data-driven decision-making", image: "/home/robotics.jpg", color: "#e8f0fe", icon: "business" },
+  { slug: "engineering", name: "Engineering & Technology", description: "Practical courses in CCTV, alarm systems, intercom systems and smart home automation", image: "/catalog/engineering-short-courses-neon.png", color: "#1887ec", icon: "engineering" },
+  { slug: "citizenship", name: "Australian Citizenship", description: "Comprehensive preparation for the Australian citizenship test, covering Australian values, history, government and laws", image: "/home/citizenship.jpg", color: "#fdf8e7", icon: "citizenship" },
 ];
 
 /** Short line shown under each course cover, so cards in different categories do not all say the same thing. */

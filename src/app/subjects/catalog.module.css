@@ -241,6 +241,11 @@
   line-height: 1.6;
 }
 
+.subjectIntro .examPrepSubtitle {
+  max-width: 760px;
+  white-space: pre-line;
+}
+
 .subjectSearch .search {
   width: 100%;
 }
@@ -611,14 +616,9 @@
   max-width: 56%;
 }
 
-.engineering .subjectCard h2 {
-  color: #fff;
-  -webkit-text-fill-color: #fff;
-}
-
 .engineering .subjectCard p {
   color: #fff;
-  font-weight: 550;
+  font-weight: 300;
 }
 
 .subjectCard:hover,
@@ -643,19 +643,28 @@
 
 
 .subjectCard h2 {
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  color: #d8fff0;
+  background: linear-gradient(100deg, #36f5aa 0%, #8cf8c7 32%, #f2fff9 76%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 700;
   letter-spacing: -.03em;
   line-height: 1.1;
 }
 
+.engineering .subjectCard h2,
+.citizenship .subjectCard h2 {
+  white-space: nowrap;
+  font-size: clamp(16px, 1.65vw, 24px);
+}
+
 .subjectCard p {
   margin-top: 8px;
   color: #fff;
   font-size: 13.5px;
-  font-weight: 550;
+  font-weight: 300;
   line-height: 1.5;
 }
 

@@ -204,6 +204,7 @@ function CatalogFrame({
   activeSlug,
   title,
   subtitle,
+  wideSubtitle = false,
   search,
   children,
 }: {
@@ -212,6 +213,7 @@ function CatalogFrame({
   activeSlug?: string;
   title: string;
   subtitle: string;
+  wideSubtitle?: boolean;
   search: ReactNode;
   children: ReactNode;
 }) {
@@ -225,7 +227,7 @@ function CatalogFrame({
       >
         <div>
           <h1>{title === "IELTS Preparation" || title === "PTE Preparation" ? <><span className={styles.examTitle}>{title.split(" ")[0]}</span> Preparation</> : title}</h1>
-          <p>{subtitle}</p>
+          <p className={wideSubtitle ? styles.examPrepSubtitle : undefined}>{subtitle}</p>
         </div>
         <div className={styles.subjectSearch}>{search}</div>
       </motion.header>
@@ -246,10 +248,9 @@ function CatalogFrame({
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16V20H4zM4 10.5h16M8 3.5v5M16 3.5v5M8 14h1M11.5 14h1M15 14h1M8 17h1M11.5 17h1" /></svg>
                   90-Day Access · Every Course
                 </span>
-                <h2 id="catalog-banner-title">Learn Smarter. <span>Achieve More.</span></h2>
+                <h2 id="catalog-banner-title">Learn Smarter &amp; <span>Achieve More</span></h2>
                 <p>
-                  Buy once and keep every lesson and study file for 90 days.{" "}<br className={styles.bannerDescriptionBreak} />
-                  Choose a bundle to save more while you learn at your own pace.
+                  Enjoy 90 days of full access to all lessons and study resources, with the flexibility to learn at your own pace
                 </p>
                 <Link href="/pricing" className={styles.bannerCta}>
                   View Course Packages <CatalogIcon name="arrow" size={15} />
@@ -442,7 +443,8 @@ export function CourseBrowser({
       catalog={catalog}
       activeSlug={subject.slug}
       title={isIelts ? "IELTS Preparation" : isPte ? "PTE Preparation" : subject.name}
-      subtitle={isIelts ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target IELTS band score." : isPte ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target PTE Academic score." : subject.description}
+      subtitle={isIelts ? "Develop your Listening, Reading, Writing and Speaking skills with AI-powered learning,\ntargeted practice and exam strategies to reach your target IELTS band score" : isPte ? "Develop your Listening, Reading, Writing and Speaking skills with AI-powered learning,\ntargeted practice and exam strategies to reach your target PTE Academic score" : subject.description}
+      wideSubtitle={isIelts || isPte}
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
       <section className={`${styles.courses} ${(isIelts || isPte) && view === "grid" ? styles.mixedGrid : ""}`} aria-labelledby="courses-heading">
