@@ -27,7 +27,6 @@ function applyLessons(course: Course, data: AdminData): Course {
       if (!patch) return lesson;
       return {
         ...lesson,
-        ...(patch.preview !== undefined ? { preview: patch.preview } : {}),
         ...(patch.files ? { files: patch.files } : {}),
         ...(patch.video !== undefined ? { video: patch.video ? { source: patch.video, captions: "" } : undefined } : {}),
       };

@@ -24,7 +24,7 @@ export type Order = {
 
 export type LessonFile = { name: string; url: string };
 
-export type LessonPatch = { video?: string; preview?: boolean; files?: LessonFile[] };
+export type LessonPatch = { video?: string; files?: LessonFile[] };
 
 export type CourseOverride = Partial<Pick<Course, "title" | "description" | "price" | "cover" | "instructor" | "subjectSlug">> & {
   hidden?: boolean;

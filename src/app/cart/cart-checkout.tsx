@@ -29,7 +29,7 @@ export function CartCheckout() {
           <span className={styles.tick} aria-hidden="true">✓</span>
           <h2>Payment successful</h2>
           <p>{done} {done === 1 ? "cart item was" : "cart items were"} unlocked for 90 days. This was an example checkout, so no money was charged.</p>
-          <Link href="/my-courses" className={styles.checkout}>Go to My Learning <span aria-hidden="true">→</span></Link>
+          <Link href="/dashboard" className={styles.checkout}>Go to Dashboard <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     );

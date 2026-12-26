@@ -21,7 +21,6 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
   const subject = getSubject(course.subjectSlug);
   if (!subject) notFound();
 
-  const learnHref = `/courses/${course.slug}/learn`;
   const related = catalog.filter((item) => item.subjectSlug === subject.slug).filter(({ slug }) => slug !== course.slug).slice(0, 3);
 
   return (
@@ -37,11 +36,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
           <CitizenshipDetail course={course} subjectName={subject.name} />
         ) : (
         <div className={styles.detailGrid}>
-          <CourseHero course={course} subject={subject} showDescription>
-            <Link className={styles.previewButton} href={`${learnHref}?preview=1`}>
-              <CourseIcon name="play" /> View Preview
-            </Link>
-          </CourseHero>
+          <CourseHero course={course} subject={subject} showDescription />
 
           <aside className={styles.sidebar} aria-label="Price and instructor">
             <section className={styles.enrollCard}>

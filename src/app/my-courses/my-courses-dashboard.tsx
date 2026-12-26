@@ -5,47 +5,47 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { useAuth } from "@/components/auth-provider";
-import { useDemoAccess } from "@/components/course-access";
-import { getCompletedLessons, lessonStorageKey, useSavedValue } from "@/components/lesson-progress";
+import { useLearningOverview } from "@/components/lesson-progress";
 import { subjects, type Course } from "@/lib/catalog";
 
 import styles from "./my-courses.module.css";
 
-function CourseCard({ course, expiry, now, userId, featured = false }: { course: Course; expiry: number; now: number; userId: string; featured?: boolean }) {
-  const lessons = course.sections.flatMap((section) => section.lessons);
-  const [saved] = useSavedValue(`${lessonStorageKey(course.slug, userId)}:completed`);
-  const completed = getCompletedLessons(saved, lessons.map((lesson) => lesson.id)).size;
-  const progress = lessons.length ? Math.round((completed / lessons.length) * 100) : 0;
-  const active = expiry > now;
+type LibraryEntry = ReturnType<typeof useLearningOverview>["entries"][number];
+
+function CourseCard({ entry, featured = false }: { entry: LibraryEntry; featured?: boolean }) {
+  const { course, expiry, active, completed, total, percent: progress, daysLeft } = entry;
+  const href = `/courses/${course.slug}/${active ? "learn" : "checkout"}`;
+  const action = !active ? "Renew access" : total && completed === total ? "Review course" :
+    entry.lastVisited || completed ? "Continue learning" : "Start course";
   const subject = subjects.find((item) => item.slug === course.subjectSlug);
   const date = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric" }).format(expiry);
 
   return (
     <li className={`${styles.courseCard} ${featured ? styles.featuredCard : ""}`}>
-      <Link className={styles.coverLink} href={`/courses/${course.slug}`} aria-label={`View details for ${course.title}`}>
-        <Image src={course.cover} alt="" fill sizes={featured ? "(max-width: 700px) 100vw, 45vw" : "(max-width: 700px) 100vw, 50vw"} className={styles.cover} />
+      <Link className={styles.coverLink} href={href} aria-label={`${active ? "Open" : "Renew"} ${course.title}`}>
+        <Image src={course.cover} alt="" fill unoptimized={course.cover.startsWith("http")} sizes={featured ? "(max-width: 700px) 100vw, 45vw" : "(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"} className={styles.cover} />
       </Link>
       <div className={styles.cardBody}>
-        {featured && <p className={styles.featuredEyebrow}>CONTINUE LEARNING</p>}
+        {featured && <p className={styles.featuredEyebrow}>{action.toUpperCase()}</p>}
         <div className={styles.cardTopline}>
           <span className={styles.subject}>{subject?.name ?? "Course"}</span>
           <span className={active ? styles.activeBadge : styles.expiredBadge}>{active ? "Active" : "Access ended"}</span>
         </div>
-        <h2><Link href={`/courses/${course.slug}`}>{course.title}</Link></h2>
+        <h2><Link href={href}>{course.title}</Link></h2>
         <p className={styles.cardDescription}>{course.description}</p>
         <div className={styles.progressHeading}>
           <span>Learning progress</span>
           <strong>{progress}%</strong>
         </div>
         <progress className={styles.progress} max={100} value={progress} aria-label={`${course.title} learning progress`} />
-        <p className={styles.lessonCount}>{completed} of {lessons.length} lessons completed</p>
+        <p className={styles.lessonCount}>{completed} of {total} {total === 1 ? "lesson" : "lessons"} completed</p>
         <div className={styles.cardFooter}>
           <div className={styles.accessDate}>
-            <span>{active ? "Access until" : "Access ended"}</span>
+            <span>{active ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left` : "Access ended"}</span>
             <strong>{date}</strong>
           </div>
-          <Link className={styles.courseAction} href={`/courses/${course.slug}/${active ? "learn" : "checkout"}`}>
-            {active ? "Continue learning" : "Renew access"}<span aria-hidden="true">↗</span>
+          <Link className={styles.courseAction} href={href}>
+            {action}<span aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>
@@ -54,16 +54,14 @@ function CourseCard({ course, expiry, now, userId, featured = false }: { course:
 }
 
 export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) {
-  const { user, logout } = useAuth();
-  const { signedIn, purchases: owned, allAccessExpiry, loading, now } = useDemoAccess();
-  // The All-Access Pass also covers courses an admin added after the pass was bought.
-  const purchases: Record<string, number> = Object.fromEntries(courses.map(({ slug }) => [slug, owned[slug] ?? allAccessExpiry ?? NaN]));
+  const { logout, user: signedInUser } = useAuth();
+  const { entries: purchased, user, loading } = useLearningOverview(courses);
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
 
   if (loading) return <main id="main-content" tabIndex={-1} className={styles.page}><p role="status" className={styles.loading}>Loading your courses…</p></main>;
 
-  if (!signedIn || !user) return (
+  if (!user) return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <div className={styles.emptyState}>
         <span className={styles.emptyIcon} aria-hidden="true">◫</span>
@@ -76,11 +74,10 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
     </main>
   );
 
-  const purchased = courses.filter(({ slug }) => Number.isFinite(purchases[slug]) && purchases[slug] > 0);
-  const activeCount = purchased.filter(({ slug }) => purchases[slug] > now).length;
+  const activeCount = purchased.filter(entry => entry.active).length;
   const expiredCount = purchased.length - activeCount;
-  const featured = purchased.find(({ slug }) => purchases[slug] > now);
-  const remaining = purchased.filter(({ slug }) => slug !== featured?.slug);
+  const featured = purchased.find(entry => entry.active && entry.completed < entry.total) ?? purchased.find(entry => entry.active);
+  const remaining = purchased.filter(entry => entry !== featured);
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
@@ -102,9 +99,9 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
 
       {featured && (
         <section className={styles.featuredSection} aria-labelledby="featured-heading">
-          <h2 id="featured-heading" className={styles.visuallyHidden}>Continue learning</h2>
+          <h2 id="featured-heading" className={styles.visuallyHidden}>Featured course</h2>
           <ul className={styles.featuredList}>
-            <CourseCard course={featured} expiry={purchases[featured.slug]} now={now} userId={user.id} featured />
+            <CourseCard entry={featured} featured />
           </ul>
         </section>
       )}
@@ -116,7 +113,7 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
 
       {remaining.length ? (
         <ul className={styles.courseGrid}>
-          {remaining.map((course) => <CourseCard key={course.slug} course={course} expiry={purchases[course.slug]} now={now} userId={user.id} />)}
+          {remaining.map(entry => <CourseCard key={entry.course.slug} entry={entry} />)}
         </ul>
       ) : !featured ? (
         <div className={styles.emptyLibrary}>
@@ -129,13 +126,13 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
 
       <div className={styles.pageFooter}>
         <span>Learning looks good on you. Keep going.</span>
-        <button type="button" disabled={loggingOut} onClick={async () => {
+        {signedInUser && <button type="button" disabled={loggingOut} onClick={async () => {
           setLoggingOut(true);
           setError("");
           try { await logout(); }
           catch { setError("Unable to log out. Please try again."); }
           finally { setLoggingOut(false); }
-        }}>{loggingOut ? "Logging out…" : "Log out"}</button>
+        }}>{loggingOut ? "Logging out…" : "Log out"}</button>}
       </div>
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </main>

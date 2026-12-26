@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AccountMenu } from "./account-menu";
 import { useAuth } from "./auth-provider";
 import { CartButton } from "./cart-drawer";
+import { PUBLIC_LEARNING_MOCK } from "./learning-viewer";
 
 import styles from "./site-header.module.css";
 
@@ -55,6 +56,7 @@ export function SiteHeader() {
           </Link>
           <Link href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined} onClick={closeMenu}>Pricing</Link>
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenu}>About</Link>
+          {PUBLIC_LEARNING_MOCK && !user && <Link href="/dashboard" aria-current={pathname === "/dashboard" ? "page" : undefined} onClick={closeMenu}>Dashboard</Link>}
         </nav>
 
         <div className={styles.actions}>

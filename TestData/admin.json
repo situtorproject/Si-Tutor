@@ -14,12 +14,117 @@
     "introduction-to-ai-and-ml": {
       "patches": {
         "introduction": {
-          "preview": false
+          "preview": true
         }
+      },
+      "order": {
+        "0": [
+          "what-is-machine-learning",
+          "introduction",
+          "types-of-machine-learning",
+          "setup"
+        ]
       }
     }
   },
   "orders": [
+    {
+      "id": "SI-10395",
+      "createdAt": "2026-12-26T11:27:40.821Z",
+      "studentId": "9b078d91-e157-4960-83cd-24b16cbc2c82",
+      "studentName": "thanaphat kreawring",
+      "studentEmail": "test1@gmail.com",
+      "plan": "cart",
+      "items": [
+        {
+          "slug": "cctv-security-camera",
+          "title": "CCTV Security Camera Systems",
+          "price": 99
+        },
+        {
+          "slug": "alarm-system",
+          "title": "Alarm Systems",
+          "price": 99
+        },
+        {
+          "slug": "ielts-listening",
+          "title": "IELTS Listening",
+          "price": 59
+        },
+        {
+          "slug": "pte-listening",
+          "title": "PTE Listening",
+          "price": 59
+        }
+      ],
+      "total": 316,
+      "method": "Stripe",
+      "status": "paid"
+    },
+    {
+      "id": "SI-10394",
+      "createdAt": "2026-12-26T10:17:14.719Z",
+      "studentId": "7b34917f-19c1-45b2-b5ca-b7bfd5854ea7",
+      "studentName": "Student Fortest",
+      "studentEmail": "student@si-tutor.example",
+      "plan": "cart",
+      "items": [
+        {
+          "slug": "robotics-101",
+          "title": "Robotics 101: Building Your First Autonomous Car",
+          "price": 199
+        },
+        {
+          "slug": "python-for-beginners",
+          "title": "Python for Beginners: From Scripting to Apps",
+          "price": 99
+        },
+        {
+          "slug": "control-systems",
+          "title": "Control Systems & Mechatronics",
+          "price": 199
+        }
+      ],
+      "total": 497,
+      "method": "Stripe",
+      "status": "paid"
+    },
+    {
+      "id": "SI-10393",
+      "createdAt": "2026-12-26T10:16:54.123Z",
+      "studentId": "7b34917f-19c1-45b2-b5ca-b7bfd5854ea7",
+      "studentName": "Student Fortest",
+      "studentEmail": "student@si-tutor.example",
+      "plan": "single",
+      "items": [
+        {
+          "slug": "pte-reading",
+          "title": "PTE Reading",
+          "price": 59
+        }
+      ],
+      "total": 59,
+      "method": "Stripe",
+      "status": "paid"
+    },
+    {
+      "id": "SI-10392",
+      "createdAt": "2026-12-26T10:15:57.394Z",
+      "studentId": "7b34917f-19c1-45b2-b5ca-b7bfd5854ea7",
+      "studentName": "Student Fortest",
+      "studentEmail": "student@si-tutor.example",
+      "plan": "single",
+      "items": [
+        {
+          "slug": "ielts-listening",
+          "title": "IELTS Listening",
+          "price": 59
+        }
+      ],
+      "total": 59,
+      "method": "Stripe",
+      "status": "paid"
+    },
     {
       "id": "SI-10391",
       "createdAt": "2026-12-21T15:10:07.475Z",
@@ -3154,6 +3259,60 @@
   ],
   "accessLog": [],
   "audit": [
+    {
+      "id": "0ea117ba-c7dc-403f-a673-441240893360",
+      "at": "2026-12-26T10:37:15.071Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Reordered lessons",
+      "target": "Introduction to Artificial Intelligence & ML",
+      "detail": "Getting Started"
+    },
+    {
+      "id": "60571912-7094-4f4b-a947-b767d3b78a8e",
+      "at": "2026-12-26T09:44:43.741Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Edited lesson",
+      "target": "Introduction to Artificial Intelligence & ML › Introduction to AI & ML",
+      "detail": "preview on"
+    },
+    {
+      "id": "82c11489-21e0-44e2-9731-941b915ba7c7",
+      "at": "2026-12-26T09:44:43.462Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Edited lesson",
+      "target": "Introduction to Artificial Intelligence & ML › Introduction to AI & ML",
+      "detail": "preview on"
+    },
+    {
+      "id": "9cdc716f-beb3-4f14-a949-39650ee6db5d",
+      "at": "2026-12-26T09:44:43.339Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Edited lesson",
+      "target": "Introduction to Artificial Intelligence & ML › Introduction to AI & ML",
+      "detail": "preview on"
+    },
+    {
+      "id": "fc4fec08-ebd0-46db-9429-215fd94b823b",
+      "at": "2026-12-26T09:44:42.894Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Edited lesson",
+      "target": "Introduction to Artificial Intelligence & ML › Introduction to AI & ML",
+      "detail": "preview on"
+    },
+    {
+      "id": "1044c436-22c8-4241-84f4-4df1c2edbd17",
+      "at": "2026-12-26T09:44:41.886Z",
+      "by": "Admin Test <admin123@gmail.com>",
+      "role": "owner",
+      "action": "Edited lesson",
+      "target": "Introduction to Artificial Intelligence & ML › Introduction to AI & ML",
+      "detail": "preview on"
+    },
     {
       "id": "c361ef82-3d33-4d51-b8a7-4e2503970fa4",
       "at": "2026-11-19T14:53:48.724Z",

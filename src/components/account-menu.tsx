@@ -14,18 +14,18 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 const links = [
   {
+    href: "/dashboard",
+    title: "Dashboard",
+    text: "Your learning overview",
+    tone: "#dbeafe",
+    icon: <><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></>,
+  },
+  {
     href: "/my-account",
     title: "My Account",
     text: "Profile, avatar & password",
     tone: "#e0f2fe",
     icon: <><circle cx="12" cy="8" r="3.4" /><path d="M5 20v-1.5A4.5 4.5 0 0 1 9.5 14h5a4.5 4.5 0 0 1 4.5 4.5V20" /></>,
-  },
-  {
-    href: "/my-courses",
-    title: "My Courses",
-    text: "Pick up where you left off",
-    tone: "#ede9fe",
-    icon: <><path d="M5 4.5h12.5A1.5 1.5 0 0 1 19 6v13H7a2 2 0 0 1-2-2V4.5Z" /><path d="M5 17a2 2 0 0 1 2-2h12M9 8.5h6" /></>,
   },
   {
     href: "/pricing",
@@ -140,7 +140,7 @@ export function AccountMenu({ user }: { user: UserProfile }) {
                     aria-current={pathname === link.href ? "page" : undefined}
                     onClick={() => setOpenPath(null)}
                   >
-                    <span className={styles.icon} style={{ background: link.tone }}>
+                    <span className={styles.icon}>
                       <svg viewBox="0 0 24 24" aria-hidden="true">{link.icon}</svg>
                     </span>
                     <span className={styles.linkText}>

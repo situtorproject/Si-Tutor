@@ -14,7 +14,6 @@ import { IeltsPackages } from "@/components/ielts-packages";
 import { ieltsPackages, ptePackages } from "@/lib/plans";
 
 import { BannerGlobe, BannerWaves } from "./banner-art";
-import { ContinueCourses } from "./continue-courses";
 import styles from "./catalog.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -271,7 +270,6 @@ function CatalogFrame({
             {children}
           </div>
         </div>
-        <ContinueCourses />
       </div>
     </MotionConfig>
   );

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { AddToCartButton } from "@/components/add-to-cart";
 import { CourseAccess } from "@/components/course-access";
@@ -69,7 +68,6 @@ export function CitizenshipDetail({ course, subjectName }: { course: Course; sub
             <li><Icon><path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 15.5h5" /></Icon>{files} study {files === 1 ? "file" : "files"}</li>
             <li><Icon><path d="M4 6.5h16V20H4zM4 10.5h16M8 3.5v5M16 3.5v5M8 14h1M11.5 14h1M15 14h1M8 17h1M11.5 17h1" /></Icon>90 days access from purchase</li>
           </ul>
-          <Link className={styles.preview} href={`/courses/${course.slug}/learn?preview=1`}>View Preview</Link>
           <p className={styles.note}>Example price · One-time purchase per course.</p>
         </aside>
 

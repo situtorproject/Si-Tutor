@@ -22,7 +22,7 @@ export default function PackageCheckout({ exam, packageSlug, name, price }: {
   const [done, setDone] = useState(false);
   const next = `/pricing/checkout/package/${exam}/${packageSlug}`;
 
-  if (done) return <div className="mt-6 rounded-2xl bg-emerald-50 p-5 text-emerald-900" role="status"><h2 className="text-xl font-bold">Payment successful</h2><p className="mt-1">Your {name} package is unlocked for 90 days. This was an example checkout, so no money was charged.</p><Link href="/my-courses" className={`${styles.primaryButton} mt-4`}>Go to My Learning →</Link></div>;
+  if (done) return <div className="mt-6 rounded-2xl bg-emerald-50 p-5 text-emerald-900" role="status"><h2 className="text-xl font-bold">Payment successful</h2><p className="mt-1">Your {name} package is unlocked for 90 days. This was an example checkout, so no money was charged.</p><Link href="/dashboard" className={`${styles.primaryButton} mt-4`}>Go to Dashboard →</Link></div>;
   if (access.loading) return <p role="status" className="mt-6 text-slate-500">Loading your account…</p>;
   if (!user) return <div className="mt-6 rounded-2xl bg-sky-50 p-5"><p className="font-semibold text-slate-900">Log In to continue</p><p className="mt-1 text-sm text-slate-600">Log In to your account to continue checkout with this package.</p><Link href={`/login?next=${encodeURIComponent(next)}`} className={`${styles.primaryButton} mt-4`}>Log In to pay →</Link></div>;
 

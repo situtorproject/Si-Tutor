@@ -138,7 +138,6 @@ async function run(type: string, payload: Payload, admin: Admin) {
         const entry = { ...(data.lessons[slug] ?? {}) };
         const current = { ...(entry.patches?.[lessonId] ?? {}) };
         const changes: string[] = [];
-        if (patch.preview !== undefined) { current.preview = Boolean(patch.preview); changes.push(current.preview ? "preview on" : "preview off"); }
         if (patch.video !== undefined) { const v = text(patch.video, 500); if (!safeUrl(v)) throw new ActionError("Video must be an uploaded file or an https:// link."); current.video = v; changes.push(v ? "video set" : "video removed"); }
         if (patch.files !== undefined) { current.files = cleanFiles(patch.files); changes.push(`${current.files.length} file(s)`); }
         entry.patches = { ...(entry.patches ?? {}), [lessonId]: current };

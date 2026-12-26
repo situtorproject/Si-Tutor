@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Course, Lesson, Subject } from "@/lib/catalog";
 import styles from "./course-experience.module.css";
@@ -28,7 +27,7 @@ export function CourseHero({
 }: {
   course: Course;
   subject: Subject;
-  children: ReactNode;
+  children?: ReactNode;
   wide?: boolean;
   showDescription?: boolean;
 }) {
@@ -55,7 +54,6 @@ export function Curriculum({
   completed?: ReadonlySet<string>;
   onSelect?: (lesson: Lesson) => void;
 }) {
-  const firstLesson = course.sections[0]?.lessons[0]?.id;
   const lessonNumbers = new Map(
     course.sections.flatMap(({ lessons }) => lessons).map(({ id }, index) => [id, index + 1]),
   );
@@ -71,24 +69,20 @@ export function Curriculum({
           <ol>
             {section.lessons.map((lesson) => {
               const lessonNumber = lessonNumbers.get(lesson.id);
-              const isPreview = lesson.id === firstLesson;
               const isActive = lesson.id === selected;
               const isCompleted = Boolean(completed?.has(lesson.id));
               const row = (
                 <>
                   <span className={styles.lessonIcon} aria-label={isCompleted ? "Completed" : undefined}>
-                    <CourseIcon name={isCompleted ? "check" : onSelect || isPreview ? "play" : "lock"} />
+                    <CourseIcon name={isCompleted ? "check" : onSelect ? "play" : "lock"} />
                   </span>
                   <span className={styles.lessonName}>{String(lessonNumber).padStart(2, "0")}. {lesson.title}</span>
-                  {isPreview && <span className={styles.previewBadge}>Preview</span>}
                 </>
               );
               return (
                 <li key={lesson.id}>
                   {onSelect ? (
                     <button className={styles.lessonRow} type="button" aria-current={isActive ? "step" : undefined} onClick={() => onSelect(lesson)}>{row}</button>
-                  ) : isPreview ? (
-                    <Link className={styles.lessonRow} href={`/courses/${course.slug}/learn?preview=1`}>{row}</Link>
                   ) : (
                     <span className={styles.lessonRow}>{row}</span>
                   )}

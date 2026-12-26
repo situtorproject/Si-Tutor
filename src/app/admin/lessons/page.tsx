@@ -9,7 +9,7 @@ import { FileText, GripVertical, Link2, Paperclip, Plus, Trash2, Upload, Video }
 import type { Lesson } from "@/lib/catalog";
 import type { LessonFile } from "@/lib/admin-types";
 import { useAdmin } from "../_lib/admin-context";
-import { Button, Card, Drawer, Empty, Field, inputClass, PageTitle, Pill, Switch, textareaClass } from "../_components/ui";
+import { Button, Card, Drawer, Empty, Field, inputClass, PageTitle, Pill, textareaClass } from "../_components/ui";
 
 function UploadButton({ accept, onUploaded, label, disabled }: { accept: string; onUploaded: (file: { url: string; name: string }) => void; label: string; disabled?: boolean }) {
   const { upload } = useAdmin();
@@ -27,8 +27,8 @@ function UploadButton({ accept, onUploaded, label, disabled }: { accept: string;
   );
 }
 
-function LessonRow({ lesson, index, editable, onEdit, onTogglePreview, onDragEnd }: {
-  lesson: Lesson; index: number; editable: boolean; onEdit: () => void; onTogglePreview: (value: boolean) => void; onDragEnd: () => void;
+function LessonRow({ lesson, index, editable, onEdit, onDragEnd }: {
+  lesson: Lesson; index: number; editable: boolean; onEdit: () => void; onDragEnd: () => void;
 }) {
   const controls = useDragControls();
   return (
@@ -55,11 +55,7 @@ function LessonRow({ lesson, index, editable, onEdit, onTogglePreview, onDragEnd
           {lesson.duration}
           {lesson.video ? <Pill tone="mint"><Video size={11} /> Video</Pill> : <Pill tone="slate">No video</Pill>}
           {(lesson.files?.length ?? 0) > 0 && <Pill tone="accent"><Paperclip size={11} /> {lesson.files!.length}</Pill>}
-          {lesson.preview && <Pill tone="dark">Preview</Pill>}
         </span>
-      </span>
-      <span className="hidden items-center gap-2 text-xs text-[var(--muted)] sm:flex">
-        Preview <Switch checked={!!lesson.preview} onChange={onTogglePreview} label={`Preview lesson: ${lesson.title}`} disabled={!editable} />
       </span>
       <Button size="sm" variant="ghost" onClick={onEdit}>Edit</Button>
     </Reorder.Item>
@@ -73,7 +69,7 @@ function SectionList({ slug, sectionIndex, title, lessons: initial, editable, on
   const [lessons, setLessons] = useState(initial);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState({ title: "", duration: "10:00", description: "", video: "" });
-  const key = initial.map((lesson) => lesson.id + (lesson.preview ? "p" : "") + (lesson.video?.source ?? "") + (lesson.files?.length ?? 0)).join("|");
+  const key = initial.map((lesson) => lesson.id + (lesson.video?.source ?? "") + (lesson.files?.length ?? 0)).join("|");
   // Keep local order in sync when the server sends new data.
   useEffect(() => { setLessons(initial); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
 
@@ -113,7 +109,6 @@ function SectionList({ slug, sectionIndex, title, lessons: initial, editable, on
               editable={editable}
               onEdit={() => onEdit(lesson)}
               onDragEnd={saveOrder}
-              onTogglePreview={(value) => act("lesson.update", { slug, lessonId: lesson.id, patch: { preview: value } }, value ? "Preview turned on" : "Preview turned off")}
             />
           ))}
         </Reorder.Group>
@@ -127,7 +122,6 @@ function LessonEditor({ slug, lesson, editable, onDone }: { slug: string; lesson
   const [video, setVideo] = useState(lesson.video?.source ?? "");
   const [files, setFiles] = useState<LessonFile[]>(lesson.files ?? []);
   const [link, setLink] = useState({ name: "", url: "" });
-  const [preview, setPreview] = useState(!!lesson.preview);
   return (
     <div className="grid gap-5">
       <Field label="Lesson video" hint="Upload an MP4/WebM/MOV, or paste a YouTube, Vimeo or https:// video link.">
@@ -163,13 +157,8 @@ function LessonEditor({ slug, lesson, editable, onDone }: { slug: string; lesson
         </div>
       </div>
 
-      <label className="flex items-center justify-between rounded-2xl bg-white p-4 ring-1 ring-[var(--line)]">
-        <span><strong className="block text-sm">Free preview</strong><span className="text-xs text-[var(--muted)]">Visitors can watch this lesson before buying.</span></span>
-        <Switch checked={preview} onChange={setPreview} label="Free preview" disabled={!editable} />
-      </label>
-
       <Button variant="dark" disabled={!editable} onClick={async () => {
-        const ok = await act("lesson.update", { slug, lessonId: lesson.id, patch: { video, files, preview } }, "Lesson saved");
+        const ok = await act("lesson.update", { slug, lessonId: lesson.id, patch: { video, files } }, "Lesson saved");
         if (ok) onDone();
       }}>Save lesson</Button>
       {!editable && <p className="text-xs text-[var(--muted)]">Only owners and editors can change lessons.</p>}
@@ -189,7 +178,7 @@ function LessonsInner() {
 
   return (
     <>
-      <PageTitle title="Lessons &" accent="Files" subtitle="Drag lessons to reorder, add videos and study files, and choose which lessons are free previews." />
+      <PageTitle title="Lessons &" accent="Files" subtitle="Drag lessons to reorder, add videos and study files." />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
         <Card className="min-w-0 !p-3 lg:sticky lg:top-4 lg:max-h-[calc(100svh-120px)] lg:overflow-y-auto lg:overflow-x-hidden">
           <label className="mb-2 block px-2 pt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]" htmlFor="course-select">Course</label>

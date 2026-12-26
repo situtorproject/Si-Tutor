@@ -319,7 +319,7 @@ export function AccountSettings() {
                   <a href="#profile"><span className={styles.dot} style={{ background: "#7dd3fc" }} />Profile</a>
                   <a href="#password"><span className={styles.dot} style={{ background: "#a78bfa" }} />Password</a>
                   <p className={styles.sideTitle}>Learning</p>
-                  <Link href="/my-courses"><span className={styles.dot} style={{ background: "#8ff0fa" }} />My Courses <span aria-hidden="true">›</span></Link>
+                  <Link href="/dashboard"><span className={styles.dot} style={{ background: "#8ff0fa" }} />My Courses <span aria-hidden="true">›</span></Link>
                   <Link href="/pricing"><span className={styles.dot} style={{ background: "#fdba74" }} />Plans & Pricing <span aria-hidden="true">›</span></Link>
                 </nav>
               </Reveal>

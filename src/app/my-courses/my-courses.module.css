@@ -106,3 +106,15 @@
 .page .emptyIcon{background:#2dd4bf1f;color:#5eead4}
 .page .secondaryTextLink{color:#5eead4}
 .page .error{color:#fb7185}
+.courseGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.courseGrid .coverLink{height:auto;aspect-ratio:16/9}
+.courseGrid .cardBody{min-height:275px;padding:16px}
+.courseGrid .cardBody h2{font-size:18px;min-height:47px}
+.courseGrid .cardDescription{font-size:12px;margin-bottom:16px}
+.courseGrid .cardTopline{gap:6px}
+.courseGrid .subject,.courseGrid .activeBadge,.courseGrid .expiredBadge{font-size:10px}
+.courseGrid .cardFooter{flex-wrap:wrap;gap:10px;padding-top:14px}
+.courseGrid .courseAction{min-height:38px;padding-inline:12px;font-size:11px;gap:8px}
+.courseGrid .accessDate strong{font-size:11px}
+@media(max-width:1000px){.courseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.courseGrid{grid-template-columns:minmax(0,1fr)}}

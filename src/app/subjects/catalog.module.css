@@ -255,23 +255,6 @@
   gap: 22px;
 }
 
-@media (min-width: 1101px) {
-  /* Only reserve the right column when the Continue Course panel is shown (signed in) */
-  .catalogLayout:has(> aside) {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    align-items: start;
-  }
-
-  .catalogLayout:has(> aside[data-collapsed]) {
-    grid-template-columns: minmax(0, 1fr) 76px;
-  }
-
-  .catalogLayout > aside {
-    position: sticky;
-    top: calc(var(--site-header-clearance) + 8px);
-  }
-}
-
 .catalogMain {
   display: grid;
   gap: clamp(30px, 3vw, 38px);
@@ -1117,16 +1100,6 @@
 }
 
 /* ─────────── Responsive ─────────── */
-@media (max-width: 1100px) {
-  .catalogLayout:has(> aside[data-collapsed]) {
-    grid-template-columns: minmax(0, 1fr) 76px;
-  }
-
-  .catalogLayout > aside {
-    order: -1;
-  }
-}
-
 @media (max-width: 920px) {
   .subjectIntro {
     grid-template-columns: minmax(0, 1fr);
@@ -1180,10 +1153,6 @@
 }
 
 @media (max-width: 640px) {
-  .catalogLayout:has(> aside[data-collapsed]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .subjectGrid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -114,7 +114,8 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
   const metCount = rules.filter((rule) => rule.met).length;
   const passwordValid = signup ? metCount === rules.length : values.password.length > 0;
   const confirmValid = values.confirmPassword.length > 0 && values.confirmPassword === values.password;
-  const googleHref = `/api/auth/google?next=${encodeURIComponent(next)}`;
+  const postAuthDestination = signup ? next : "/";
+  const googleHref = `/api/auth/google?next=${encodeURIComponent(postAuthDestination)}`;
 
   function update(name: keyof typeof values) {
     return (event: { target: { value: string } }) => {
@@ -153,7 +154,7 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
         await new Promise((resolve) => window.setTimeout(resolve, 2000));
       }
       // Admins go straight to the dashboard unless they were heading somewhere specific.
-      router.replace(signedIn?.role === "admin" && next === "/my-courses" ? "/admin" : next);
+      router.replace(postAuthDestination);
       router.refresh();
     } catch (caught) {
       showError(caught instanceof Error ? caught.message : "Unable to connect. Please try again.");

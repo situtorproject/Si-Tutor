@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { courses as allCourses, formatCoursePrice, type Course } from "@/lib/catalog";
 import { bundleTotal, formatAud, type PlanId } from "@/lib/plans";
 import { useAuth } from "./auth-provider";
+import { presentCartAddResult, useCart } from "./cart-store";
 import styles from "./course-experience.module.css";
 
 const storageKey = (userId: string) => `si-tutor:demo-purchases:${userId}`;
@@ -46,7 +47,14 @@ function subscribe(onChange: () => void) {
 }
 
 
-export function useDemoAccess(slug?: string) {
+export function courseExpiry(purchases: Record<string, number>, slug: string) {
+  const direct = purchases[slug];
+  const pass = purchases[allAccessKey];
+  if (!Number.isFinite(pass)) return Number.isFinite(direct) ? direct : null;
+  return Number.isFinite(direct) ? Math.max(direct, pass) : pass;
+}
+
+export function useDemoAccess(slug?: string, refreshDays = false) {
   const { user, loading } = useAuth();
   const saved = parseState(useSyncExternalStore(subscribe, () => user ? readSnapshot(user.id) : empty, () => empty));
   const seeded = Object.fromEntries((user?.enrollments ?? []).map((item) => [item.courseSlug, Date.parse(item.expiresAt)]));
@@ -58,18 +66,18 @@ export function useDemoAccess(slug?: string) {
   }
   const state = { signedIn: !!user, loading, purchases, allAccessExpiry: Number.isFinite(allAccess) ? allAccess : null };
   // Courses added by an admin are not in the static list, so the All-Access Pass also covers them here.
-  const value = slug ? (state.purchases[slug] ?? (Number.isFinite(allAccess) ? allAccess : undefined)) : undefined;
-  const expiry = typeof value === "number" && Number.isFinite(value) ? value : null;
+  const expiry = slug ? courseExpiry(purchases, slug) : null;
   const [now, setNow] = useState(() => Date.now());
 
   const nextExpiry = slug ? expiry : Object.values(state.purchases).reduce<number | null>((next, date) =>
     Number.isFinite(date) && date > now && (next === null || date < next) ? date : next, null);
 
   useEffect(() => {
-    if (nextExpiry === null || nextExpiry <= now) return;
-    const timer = window.setTimeout(() => setNow(Date.now()), Math.max(0, Math.min(nextExpiry - Date.now(), 2_147_483_647)));
+    if (!refreshDays && (nextExpiry === null || nextExpiry <= now)) return;
+    const delay = nextExpiry && nextExpiry > now ? nextExpiry - Date.now() : Infinity;
+    const timer = window.setTimeout(() => setNow(Date.now()), Math.max(0, Math.min(delay, refreshDays ? 60_000 : 2_147_483_647)));
     return () => window.clearTimeout(timer);
-  }, [nextExpiry, now]);
+  }, [nextExpiry, now, refreshDays]);
 
   return { ...state, now, expiry, active: state.signedIn && expiry !== null && expiry > now, expired: expiry !== null && expiry <= now };
 }
@@ -83,14 +91,21 @@ async function recordOrder(body: { plan: "single" | "bundle" | "all-access" | "p
 
 export function CourseAccess({ slug, cart = false }: { slug: string; cart?: boolean }) {
   const access = useDemoAccess(slug);
+  const basket = useCart();
+  const router = useRouter();
   const base = `/courses/${slug}`;
-  const checkout = base + "/checkout";
-  const href = access.active ? base + "/learn" : access.signedIn ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
-  const label = access.active ? "Continue Learning" : cart ? (access.expired ? "Buy Again" : "Buy Course") : !access.signedIn ? "Log In to buy" : access.expired ? "Buy Again" : "Buy this course";
+  const href = access.active ? base + "/learn" : "/cart";
+  const label = access.active ? "Continue Learning" : access.expired ? "Buy Again" : cart ? "Buy Course" : "Buy this course";
   const showCart = cart && !access.active;
   return (
     <div className="my-3">
-      <Link className={styles.primaryButton} href={href}>
+      <Link className={styles.primaryButton} href={href} onClick={event => {
+        if (access.active) return;
+        event.preventDefault();
+        const result = basket.add(slug);
+        if (result === "full") { presentCartAddResult(result, slug); return; }
+        router.push("/cart");
+      }}>
         {showCart && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2.5l2.2 10.5h10.3L20.5 7H6.3M9.5 19.5h.01M17 19.5h.01" /></svg>}
         {label}
         {showCart && <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>}
@@ -194,7 +209,7 @@ export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">;
       try {
         await recordOrder({ plan, slugs: bundle ? selected : [], method });
         await reload();
-        router.push("/my-courses");
+        router.push("/dashboard");
       } catch (cause) {
         setError(cause instanceof Error ? cause.message : "We could not complete the order.");
       }

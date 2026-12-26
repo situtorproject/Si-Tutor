@@ -20,6 +20,6 @@ export type UserProfile = {
 };
 
 export function safeAuthNext(next: unknown) {
-  return typeof next === "string" && (next === "/" || /^\/(?:subjects(?:\/[a-z0-9-]+)?|my-courses|my-account|admin(?:\/(?:courses|lessons|orders|students|reports|settings))?|pricing(?:\/checkout\/(?:bundle|all-access|package\/(?:ielts|pte)\/[a-z0-9-]+))?|courses\/[a-z0-9-]+(?:\/(?:checkout|learn))?)$/.test(next))
+  return typeof next === "string" && (next === "/" || /^\/(?:subjects(?:\/[a-z0-9-]+)?|dashboard|my-courses|my-account|admin(?:\/(?:courses|lessons|orders|students|reports|settings))?|pricing(?:\/checkout\/(?:bundle|all-access|package\/(?:ielts|pte)\/[a-z0-9-]+))?|courses\/[a-z0-9-]+(?:\/(?:checkout|learn))?)$/.test(next))
     ? next : "/my-courses";
 }
