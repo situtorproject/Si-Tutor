@@ -105,7 +105,7 @@
   }
 
   .heroInner .title {
-    font-size: clamp(44px, 4.5vw, 84px);
+    font-size: clamp(34px, 4vw, 68px);
   }
 }
 
@@ -213,7 +213,7 @@
 .title {
   margin-top: 0;
   color: #f4f8ff;
-  font-size: clamp(44px, 6.2vw, 84px);
+  font-size: clamp(34px, 4vw, 68px);
   font-weight: 750;
   letter-spacing: -.05em;
   line-height: .98;
@@ -222,7 +222,8 @@
 .line {
   display: block;
   overflow: hidden;
-  padding-bottom: .06em;
+  padding-bottom: .18em;
+  margin-bottom: -.12em;
 }
 
 .line > span {
@@ -3040,6 +3041,7 @@
 /* HUD-style corner brackets */
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
   --bracket: color-mix(in srgb, var(--cyan) 55%, transparent);
+  background-color: color-mix(in oklab, var(--deep) 88%, #101a30);
   background-image:
     linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
     linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
@@ -3052,9 +3054,9 @@
     radial-gradient(circle at 79% 40%, #bbf7d0 0 1px, transparent 1.9px),
     radial-gradient(circle at 94% 62%, #e9d5ff 0 1.4px, transparent 2.4px),
     radial-gradient(circle at 54% 92%, #fff 0 1px, transparent 1.9px),
-    radial-gradient(60% 34% at 50% 108%, color-mix(in srgb, #8b5cf6 34%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 6% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 94% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
+    radial-gradient(60% 34% at 50% 108%, color-mix(in srgb, #8b5cf6 18%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 6% 104%, color-mix(in srgb, #22d3ee 10%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 94% 104%, color-mix(in srgb, #22d3ee 10%, transparent), transparent 70%),
     radial-gradient(55% 65% at 50% 40%, color-mix(in srgb, #8b7dff 16%, transparent), transparent 72%),
     linear-gradient(160deg,
       color-mix(in srgb, var(--how-tint) 48%, transparent),
@@ -3246,9 +3248,9 @@
   line-height: 1.15;
 }
 
-/* Hero: "Smarter" in the cyan accent (both layouts) */
+/* Mint emphasis on the second line of the Home hero heading. */
 .heroAccent {
-  color: #45e5f5;
+  color: #37d8f2;
   padding-right: .04em;
 }
 

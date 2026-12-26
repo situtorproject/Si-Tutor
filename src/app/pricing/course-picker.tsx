@@ -177,7 +177,7 @@ export function CoursePicker({ plan, subjects, courses, open, onClose }: Props) 
                   {bundle ? "Continue to checkout" : "View course"} <span aria-hidden="true">→</span>
                 </button>
               </div>
-              <p className={styles.note}>You can browse and choose now. You will only be asked to log in at checkout.</p>
+              <p className={styles.note}>You can browse and choose now. You will only see the Log In prompt at checkout.</p>
             </footer>
           </motion.div>
         </motion.div>

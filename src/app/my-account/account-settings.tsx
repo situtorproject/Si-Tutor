@@ -305,9 +305,9 @@ export function AccountSettings() {
         ) : !user ? (
           <Reveal delay={0.1}>
             <section className={`${styles.card} ${styles.signedOut}`}>
-              <h2>Login to view your account</h2>
+              <h2>Log In to view your account</h2>
               <p className={styles.description}>Your profile and settings are saved to your SI Tutor account.</p>
-              <Link className={styles.primary} href="/login?next=/my-account">Login</Link>
+              <Link className={styles.primary} href="/login?next=/my-account">Log In</Link>
             </section>
           </Reveal>
         ) : (

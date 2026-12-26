@@ -124,9 +124,9 @@ function Guard({ children }: { children: ReactNode }) {
       <div className={`${styles.glass} mx-auto mt-16 max-w-md rounded-[28px] p-8 text-center`}>
         <ShieldCheck className="mx-auto text-[var(--deep)]" size={36} />
         <h1 className="mt-3 text-xl font-semibold">Admins only</h1>
-        <p className="mt-2 text-sm text-[var(--muted)]">{error && user ? error : "Use an admin account to log in to open the dashboard."}</p>
+        <p className="mt-2 text-sm text-[var(--muted)]">{error && user ? error : "Use an admin account to access the dashboard."}</p>
         <div className="mt-5 flex justify-center gap-2">
-          <Link href="/login?next=/admin" className="rounded-full bg-[var(--deep)] px-5 py-2.5 text-sm font-semibold text-white">Login</Link>
+          <Link href="/login?next=/admin" className="rounded-full bg-[var(--deep)] px-5 py-2.5 text-sm font-semibold text-white">Log In</Link>
           <Link href="/" className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold ring-1 ring-[var(--line)]">Back to site</Link>
         </div>
       </div>

@@ -101,8 +101,8 @@ export function CartCheckout() {
 
             {!user ? (
               <>
-                <Link href={`/login?next=${encodeURIComponent("/cart")}`} className={`${styles.checkout} ${styles.payButton}`}>Login to pay</Link>
-                <p className={styles.note}>Your cart is saved. Once you log in you will come back here.</p>
+                <Link href={`/login?next=${encodeURIComponent("/cart")}`} className={`${styles.checkout} ${styles.payButton}`}>Log In to pay</Link>
+                <p className={styles.note}>Your cart is saved. Log In to your account to return here.</p>
               </>
             ) : (
               <>

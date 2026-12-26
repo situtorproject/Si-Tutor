@@ -58,7 +58,7 @@ export async function createUser(input: Pick<UserProfile, "firstName" | "lastNam
   const operation = (state.siTutorUserWrites ?? Promise.resolve()).then(async () => {
     const data = await readUsers();
     if (data.users.some((user) => user.email.toLowerCase() === input.email)) {
-      throw new AuthError("An account with this email already exists. Please log in instead.", 409);
+      throw new AuthError("An account with this email already exists. Please Log In instead.", 409);
     }
     const user: StoredUser = {
       id: randomUUID(), firstName: input.firstName, lastName: input.lastName,
@@ -122,7 +122,7 @@ function writeUserChange(id: string, update: (user: StoredUser) => unknown) {
   const operation = (state.siTutorUserWrites ?? Promise.resolve()).then(async () => {
     const data = await readUsers();
     const user = data.users.find((item) => item.id === id);
-    if (!user) throw new AuthError("Please log in again.", 401);
+    if (!user) throw new AuthError("Please Log In again.", 401);
     await update(user);
     const temporaryPath = `${usersPath}.tmp`;
     await writeFile(temporaryPath, JSON.stringify(data, null, 2) + "\n", "utf8");
@@ -149,7 +149,7 @@ export async function setEnrollment(userId: string, courseSlug: string, expiresA
 /** Grant or remove admin rights by email. */
 export async function setAdminRole(email: string, adminRole: AdminRole | null) {
   const user = (await readUsers()).users.find((item) => item.email.toLowerCase() === email.trim().toLowerCase());
-  if (!user) throw new AuthError("No account uses that email. Ask them to sign up first.", 404);
+  if (!user) throw new AuthError("No account uses that email. Ask them to Sign Up first.", 404);
   return writeUserChange(user.id, (stored) => {
     if (adminRole) {
       stored.role = "admin";

@@ -6,14 +6,14 @@ const copy = {
   signup: {
     title: "Sign Up",
     switchText: "Already a member?",
-    switchLabel: "Login",
+    switchLabel: "Log In",
     switchHref: "/login",
   },
   login: {
-    title: "Login",
+    title: "Log In",
     subtitle: "Welcome back. Pick up right where you left off.",
     switchText: "New to SI Tutor?",
-    switchLabel: "Sign up",
+    switchLabel: "Sign Up",
     switchHref: "/signup",
   },
 } as const;

@@ -66,7 +66,7 @@ export async function PATCH(request: NextRequest) {
   if (!request.headers.get("content-type")?.includes("application/json")) return json({ error: "Expected JSON data." }, 415);
 
   const { token, session } = readSession(request);
-  if (!session) return json({ error: "Please log in again." }, 401);
+  if (!session) return json({ error: "Please Log In again." }, 401);
 
   try {
     const body: unknown = await request.json();

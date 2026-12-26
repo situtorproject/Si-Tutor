@@ -69,8 +69,8 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
         <span className={styles.emptyIcon} aria-hidden="true">◫</span>
         <p className={styles.eyebrow}>YOUR LEARNING SPACE</p>
         <h1>My Courses</h1>
-        <p>Login to see your courses and pick up where you left off.</p>
-        <Link className={styles.primaryLink} href="/login?next=/my-courses">Login <span aria-hidden="true">↗</span></Link>
+        <p>Log In to see your courses and pick up where you left off.</p>
+        <Link className={styles.primaryLink} href="/login?next=/my-courses">Log In <span aria-hidden="true">↗</span></Link>
         <Link className={styles.secondaryTextLink} href="/subjects">Browse courses</Link>
       </div>
     </main>

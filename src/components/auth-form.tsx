@@ -282,10 +282,10 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
 
           <motion.div variants={rise} className={styles.actions}>
             <button className={styles.submit} type="submit">
-              {pending ? (signup ? "Creating account…" : "Logging in…") : loading ? "Loading…" : signup ? "Sign Up" : "Login"}
+              {pending ? (signup ? "Creating account…" : "Logging in…") : loading ? "Loading…" : signup ? "Sign Up" : "Log In"}
             </button>
             <span className={styles.or}>or</span>
-            <a className={styles.google} href={googleHref} aria-label={`${signup ? "Sign up" : "Login"} with Google`} title="Continue with Google">
+            <a className={styles.google} href={googleHref} aria-label={`${signup ? "Sign Up" : "Log In"} with Google`} title="Continue with Google">
               <GoogleLogo />
               <span>Google</span>
             </a>

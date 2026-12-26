@@ -660,6 +660,11 @@
   font-size: clamp(16px, 1.65vw, 24px);
 }
 
+.engineering .subjectCard h2 {
+  font-size: clamp(13px, 1.35vw, 20px);
+  letter-spacing: -.045em;
+}
+
 .subjectCard p {
   margin-top: 8px;
   color: #fff;
@@ -676,20 +681,22 @@
   align-self: flex-start;
   padding: 11px 18px;
   border-radius: 999px;
-  border: 1px solid #8cf4ff9c;
-  background: linear-gradient(105deg, #63eaff 0%, #3dddec 56%, #35d7e8 100%);
-  color: #06243d;
+  border: 1px solid #d8ccff9c;
+  background: linear-gradient(110deg, #c4b5fd2e 0%, #a78bfa22 55%, #e9d5ff31 100%);
+  color: #f7f3ff;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 20px -10px #020817cc, 0 0 17px #45e5f54d, inset 0 1px 0 #ffffff91;
+  box-shadow: 0 8px 20px -10px #020817cc, 0 0 16px #c4b5fd24, inset 0 1px 0 #ffffff70;
+  backdrop-filter: blur(10px) saturate(135%);
   transition: background .25s, color .25s, gap .25s, box-shadow .25s, transform .25s;
 }
 
 .subjectCard:is(:hover, :focus-visible) .viewCourses {
   gap: 13px;
-  background: linear-gradient(105deg, #8af2ff 0%, #55e7f3 56%, #4adfea 100%);
-  color: #041b31;
-  box-shadow: 0 10px 24px -9px #020817dd, 0 0 23px #45e5f577, inset 0 1px 0 #ffffffb3;
+  border-color: #e9d5ff;
+  background: linear-gradient(110deg, #c4b5fd52 0%, #a78bfa45 55%, #e9d5ff55 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px -9px #020817dd, 0 0 22px #c4b5fd52, inset 0 1px 0 #ffffffa3;
   transform: translateY(-1px);
 }
 
@@ -972,7 +979,7 @@
 .courseBuyNowRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   flex-wrap: wrap;
   min-height: 22px;
@@ -980,21 +987,22 @@
   margin-bottom: 8px;
   color: #ff9f1c;
 }
-.courseBuyNowRow > .courseBuyNowButton { flex: 1 1 0; min-width: 0; justify-content: center; }
+.courseBuyNowRow > .courseBuyNowButton { flex: 0 0 auto; min-width: 0; justify-content: center; }
+.courseBuyNowRow > .courseBuyNowButton[data-action="add-to-cart"] { padding-inline: 8px; }
 .packageBuyActions { display: flex; flex: 1; justify-content: flex-end; gap: 8px; }
 .packageBuyActions > .courseBuyNowButton { flex: 1 1 0; min-width: 0; justify-content: center; }
 .courseBuyNowButton {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 30px;
-  padding: 2px 5px;
+  min-height: 27px;
+  padding: 1px 4px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(180deg, #ff9f1c 0%, #f26a00 100%);
   box-shadow: 0 4px 12px #0003, inset 0 1px 0 #fff9;
   color: #fff;
-  font-size: clamp(11px, .8vw, 13px);
+  font-size: clamp(10px, .72vw, 12px);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -1028,8 +1036,8 @@
 }
 .courseBuyNowIcon {
   display: grid;
-  width: 22px;
-  height: 24px;
+  width: 19px;
+  height: 21px;
   flex: none;
   place-items: center;
   border-radius: 0;

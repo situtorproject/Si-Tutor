@@ -86,7 +86,7 @@ export function CourseAccess({ slug, cart = false }: { slug: string; cart?: bool
   const base = `/courses/${slug}`;
   const checkout = base + "/checkout";
   const href = access.active ? base + "/learn" : access.signedIn ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
-  const label = access.active ? "Continue Learning" : cart ? (access.expired ? "Buy Again" : "Buy Course") : !access.signedIn ? "Login to buy" : access.expired ? "Buy Again" : "Buy this course";
+  const label = access.active ? "Continue Learning" : cart ? (access.expired ? "Buy Again" : "Buy Course") : !access.signedIn ? "Log In to buy" : access.expired ? "Buy Again" : "Buy this course";
   const showCart = cart && !access.active;
   return (
     <div className="my-3">
@@ -170,9 +170,9 @@ export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">;
   if (!access.signedIn) {
     return (
       <div className="mt-6 rounded-2xl bg-sky-50 p-5">
-        <p className="font-semibold text-slate-900">Login to continue</p>
+        <p className="font-semibold text-slate-900">Log In to continue</p>
         <p className="mt-1 text-sm text-slate-600">Your plan is saved to your SI Tutor account.</p>
-        <Link className="mt-4 inline-flex rounded-full bg-sky-200 px-5 py-2.5 text-sm font-bold text-sky-950 hover:bg-sky-300" href={`/login?next=${encodeURIComponent(next)}`}>Login</Link>
+        <Link className="mt-4 inline-flex rounded-full bg-sky-200 px-5 py-2.5 text-sm font-bold text-sky-950 hover:bg-sky-300" href={`/login?next=${encodeURIComponent(next)}`}>Log In</Link>
       </div>
     );
   }
@@ -248,7 +248,7 @@ export function DemoLibrary({ courses }: { courses: Pick<Course, "slug" | "title
   const [error, setError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   if (loading) return <p role="status">Loading your courses…</p>;
-  if (!signedIn) return <Link className={styles.primaryButton} href="/login?next=/my-courses">Login</Link>;
+  if (!signedIn) return <Link className={styles.primaryButton} href="/login?next=/my-courses">Log In</Link>;
 
   const purchased = courses.filter(({ slug }) => purchases[slug]);
   return (
@@ -271,7 +271,7 @@ export function DemoLibrary({ courses }: { courses: Pick<Course, "slug" | "title
           try {
             await logout();
           } catch {
-            setError("Unable to clear the demo login in this browser.");
+            setError("Unable to clear the demo account session in this browser.");
           } finally {
             setLoggingOut(false);
           }

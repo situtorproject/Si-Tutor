@@ -32,20 +32,20 @@ function Hero() {
     <section ref={ref} className={styles.hero} aria-labelledby="home-title">
       <div className={styles.heroCopy}>
         <h1 id="home-title" className={styles.title}>
-          {["Learn Smarter", "with your own"].map((line, index) => (
+          {["The Future of", "Intelligent Learning"].map((line, index) => (
             <span key={line} className={styles.line}>
               <motion.span
                 initial={{ y: "110%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.9, ease, delay: 0.1 + index * 0.1 }}
               >
-                {line === "Learn Smarter" ? <>Learn <span className={styles.heroAccent}>Smarter</span></> : line}
+                {line === "Intelligent Learning" ? <span className={styles.heroAccent}>{line}</span> : line}
               </motion.span>
             </span>
           ))}
         </h1>
         <motion.p className={styles.lead} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.4 }}>
-          Explore IELTS, PTE, HSC, University STEM, AI &amp; Robotics, AI for Business, Engineering &amp; Technology, and Australian Citizenship courses with personalised AI-powered lessons, interactive practice and progress tracking, all in one place.
+          Explore IELTS, PTE, HSC, University STEM, AI &amp; Robotics, AI for Business, Engineering &amp; Technology, and Australian Citizenship courses with personalised learning powered by AI, interactive practice and progress tracking, all in one place
         </motion.p>
         <motion.div className={styles.ctas} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.5 }}>
           <Link href="/subjects" className={styles.primary}>
@@ -205,9 +205,9 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
 /* ─────────── How it works ─────────── */
 
 const steps = [
-  { title: "Pick a Course", text: "Browse categories and choose a course that matches your goal.", image: "/home/steps/pick-subject.png" },
-  { title: "Learn with AI", text: "Short lessons, study files and an AI tutor that explains every step.", image: "/home/steps/learn-ai.png" },
-  { title: "Track Progress", text: "See what you have mastered and jump back into your next lesson.", image: "/home/steps/track-progress.png" },
+  { title: "Pick a Course", text: "Browse categories and choose a course that matches your goal", image: "/home/steps/pick-subject.png" },
+  { title: "Learn with AI", text: "Short lessons, study files and an AI tutor that explains every step", image: "/home/steps/learn-ai.png" },
+  { title: "Track Progress", text: "See what you have mastered and jump back into your next lesson", image: "/home/steps/track-progress.png" },
 ];
 function HowItWorks() {
   return (
@@ -325,7 +325,7 @@ function CtaBand() {
             Special Offer
           </span>
           <h2>IELTS <span>Complete Package</span></h2>
-          <p>Master all 4 IELTS sections with a structured, AI-powered learning program, practice tests, and personal progress tracking.</p>
+          <p>Master all 4 IELTS sections with a structured, AI-powered learning program, practice tests, and personal progress tracking</p>
           <strong className={styles.promoTagline}>Learn Anytime · Anywhere · At Your Own Pace</strong>
         </div>
 

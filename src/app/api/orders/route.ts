@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
   if (origin && origin !== request.nextUrl.origin) return NextResponse.json({ error: "This request is not allowed." }, { status: 403 });
   const { session } = readSession(request);
   const user = session ? await findUser(session.userId) : null;
-  if (!user) return NextResponse.json({ error: "Please log in again." }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "Please Log In again." }, { status: 401 });
 
   try {
     const body = await request.json() as { plan?: string; slugs?: unknown; packages?: unknown; method?: string; exam?: string; packageSlug?: string };

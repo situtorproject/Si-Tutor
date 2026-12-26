@@ -10,7 +10,7 @@ export class AdminAccessError extends Error {
 /** Returns the signed-in admin, or throws 401/403. Pass roles to require one of them. */
 export async function requireAdmin(request: NextRequest, roles?: AdminRole[]): Promise<UserProfile & { adminRole: AdminRole }> {
   const { session } = readSession(request);
-  if (!session) throw new AdminAccessError("Please log in.", 401);
+  if (!session) throw new AdminAccessError("Please Log In.", 401);
   const user = await findUser(session.userId);
   if (!user || user.role !== "admin") throw new AdminAccessError("Admins only.", 403);
   const adminRole = user.adminRole ?? "support";

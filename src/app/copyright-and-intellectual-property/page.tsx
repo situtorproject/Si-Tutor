@@ -25,7 +25,7 @@ const sections: LegalSection[] = [
     paragraphs: ["Unless we give written permission, you must not:"],
     bullets: [
       "Copy, share, sell, resell or publish course materials, videos or study files.",
-      "Share your account or login with others, or let others access your courses.",
+      "Share your account credentials with others, or let others access your courses.",
       "Record, screen-capture or download lessons in a way not offered by the website.",
       "Use SI Tutor content to create a competing course, product or service.",
       "Use the SI Tutor name, logo or branding in a way that suggests a connection with us.",

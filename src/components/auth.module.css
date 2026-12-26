@@ -221,7 +221,7 @@
   width: 40px;
   height: 40px;
   margin-right: auto;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #7eeeff;
 }
 
 .backMobile:hover,
@@ -580,19 +580,20 @@
   justify-content: center;
   padding: 0 22px;
   border-radius: 999px;
-  background: linear-gradient(100deg, #bae6fd, #7dd3fc);
-  color: #0c4a6e;
+  border: 1px solid #7eeeff;
+  background: linear-gradient(105deg, #72edfa 0%, #39d9ef 58%, #52cdfb 100%);
+  color: #082238;
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 14px 28px -14px #0ea5e9b3, inset 0 1px 0 #ffffffb3;
+  box-shadow: 0 12px 28px -12px #22d3eea8, inset 0 1px 0 #ffffffb8, 0 0 18px #22d3ee24;
   cursor: pointer;
   transition: transform .2s, box-shadow .2s;
 }
 
 .submit:hover {
-  background: linear-gradient(100deg, #a5dcfc, #67c8f9);
+  background: linear-gradient(105deg, #8af2fc 0%, #51e2f3 58%, #70d9ff 100%);
   transform: translateY(-1px);
-  box-shadow: 0 18px 34px -14px #0ea5e9cc, inset 0 1px 0 #ffffffb3;
+  box-shadow: 0 16px 34px -12px #22d3eec9, inset 0 1px 0 #ffffffd1, 0 0 24px #22d3ee38;
 }
 
 .submit:active {
@@ -632,7 +633,7 @@
   color: #0f172a;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 4px 12px -6px #0f172a26;
+  box-shadow: 0 12px 28px -12px #ffffff70, inset 0 1px 0 #ffffffb8, 0 0 18px #ffffff20;
   transition: border-color .2s, box-shadow .2s, transform .2s;
 }
 
@@ -642,8 +643,8 @@
 }
 
 .google:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 22px -10px #0f172a40;
+  border-color: #fff;
+  box-shadow: 0 16px 34px -12px #ffffffc7, inset 0 1px 0 #ffffff, 0 0 24px #ffffff80;
   transform: translateY(-1px);
 }
 
