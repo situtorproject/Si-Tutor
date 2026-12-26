@@ -13,13 +13,16 @@ After changing Vercel variables, redeploy the project.
 
 ## Apply database migrations
 
-Run both SQL files in order from the Supabase Dashboard SQL Editor:
+Run the SQL files in order from the Supabase Dashboard SQL Editor:
 
 1. `migrations/202612190001_create_user_profiles.sql`
 2. `migrations/202612200001_profile_access_fields.sql`
 3. `migrations/202612200002_grant_server_profile_access.sql`
+4. `migrations/202612260001_avoid_consuming_profile_ids_on_login.sql`
 
 The first migration creates a profile automatically whenever Supabase Auth creates a user. The second adds profile fields and persistent course enrollments. The third grants the server role the table privileges required by the app.
+
+The fourth updates existing profiles before attempting to insert new profiles. Logging in no longer consumes a new user ID. Existing IDs are preserved. Identity sequences can still have gaps after failed inserts or deleted accounts.
 
 ## First admin account
 

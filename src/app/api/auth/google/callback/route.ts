@@ -1,6 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { safeAuthNext } from "@/lib/auth-types";
 import { googleConfig, googleRedirectUri, loginErrorUrl, oauthStateCookie } from "@/lib/server/google-oauth";
 import { startSession } from "@/lib/server/session";
 import { findOrCreateGoogleUser } from "@/lib/server/user-repository";
@@ -20,7 +19,7 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
   let saved: { state?: string; next?: string } = {};
   try { saved = JSON.parse(request.cookies.get(oauthStateCookie)?.value ?? "{}"); } catch { /* treated as missing */ }
-  const next = safeAuthNext(saved.next);
+  const next = "/";
 
   const fail = (code: string) => {
     const response = NextResponse.redirect(loginErrorUrl(request, code, next));

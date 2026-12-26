@@ -239,7 +239,7 @@ function LessonContent({ course, subject, userId, expires, now }: RoomProps & { 
       <BookOpen size={30} />
       <h1>{course.title}</h1>
       <p>This course has no published lessons yet.</p>
-      <Link className={styles.primary} href="/my-courses">My courses <ArrowRight size={16} /></Link>
+      <Link className={styles.primary} href="/dashboard">Dashboard <ArrowRight size={16} /></Link>
     </section>
   );
 

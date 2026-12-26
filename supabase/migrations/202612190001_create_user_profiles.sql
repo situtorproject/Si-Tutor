@@ -129,6 +129,18 @@ declare
   profile_level text;
   profile_interests text[] := '{}';
 begin
+  -- Existing Auth users retain their ID without advancing the identity sequence.
+  update public.profiles
+  set email = lower(coalesce(new.email, '')),
+      email_confirmed_at = new.email_confirmed_at,
+      last_sign_in_at = new.last_sign_in_at,
+      updated_at = now()
+  where auth_user_id = new.id;
+
+  if found then
+    return new;
+  end if;
+
   profile_level := coalesce(nullif(new.raw_user_meta_data ->> 'level', ''), 'Lifelong learner');
   if profile_level not in ('High school', 'University', 'Lifelong learner') then
     profile_level := 'Lifelong learner';

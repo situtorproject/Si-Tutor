@@ -114,7 +114,7 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
   const metCount = rules.filter((rule) => rule.met).length;
   const passwordValid = signup ? metCount === rules.length : values.password.length > 0;
   const confirmValid = values.confirmPassword.length > 0 && values.confirmPassword === values.password;
-  const postAuthDestination = signup ? next : "/";
+  const postAuthDestination = "/";
   const googleHref = `/api/auth/google?next=${encodeURIComponent(postAuthDestination)}`;
 
   function update(name: keyof typeof values) {
@@ -178,8 +178,8 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
         <span className={styles.avatar} aria-hidden="true">{user.firstName.slice(0, 1)}{user.lastName.slice(0, 1)}</span>
         <h2>You’re signed in, {user.firstName}.</h2>
         <p>{user.email}</p>
-        <Link className={styles.submit} href={next}>
-          Continue learning
+        <Link className={styles.submit} href="/">
+          Go to Home
           <span className={styles.submitArrow} aria-hidden="true">→</span>
         </Link>
         <button className={styles.textButton} type="button" disabled={pending} onClick={async () => {

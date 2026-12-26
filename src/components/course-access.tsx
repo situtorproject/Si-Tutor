@@ -263,7 +263,7 @@ export function DemoLibrary({ courses }: { courses: Pick<Course, "slug" | "title
   const [error, setError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   if (loading) return <p role="status">Loading your courses…</p>;
-  if (!signedIn) return <Link className={styles.primaryButton} href="/login?next=/my-courses">Log In</Link>;
+  if (!signedIn) return <Link className={styles.primaryButton} href="/login">Log In</Link>;
 
   const purchased = courses.filter(({ slug }) => purchases[slug]);
   return (

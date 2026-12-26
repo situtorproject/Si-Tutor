@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowDown, ArrowRight, BookOpen, CalendarDays, Check, CircleCheck, CirclePlay,
   Clock3, Headphones, LibraryBig, Play, Settings2,
@@ -113,7 +114,7 @@ function OverviewRail({ user, entries, now, activity }: Omit<Overview, "loading"
               {entry.course.title}<span>{timeLeft(entry)}</span>
             </Link>
           ))}
-          {soon.length > 3 && <Link className={styles.link} href="/my-courses">View all courses <ArrowRight size={15} /></Link>}
+          {soon.length > 3 && <a className={styles.link} href="#dashboard-courses">View courses <ArrowRight size={15} /></a>}
         </section>
       )}
       <StudyWeek now={now} activity={activity} />
@@ -141,6 +142,7 @@ function OverviewRail({ user, entries, now, activity }: Omit<Overview, "loading"
 }
 
 export function UserDashboard({ catalog }: { catalog: Course[] }) {
+  const [showAll, setShowAll] = useState(false);
   const overview = useLearningOverview(catalog);
   const { user, entries, loading } = overview;
   if (loading || !user) return (
@@ -177,7 +179,6 @@ export function UserDashboard({ catalog }: { catalog: Course[] }) {
             <section>
               <div className={styles.heading}>
                 <h2>{recent.length ? "Continue learning" : "Start learning"}</h2>
-                {!remaining.length && <Link className={styles.link} href="/my-courses">My courses <ArrowRight size={16} /></Link>}
               </div>
               <div className={styles.grid} data-single={entries.length === 1}>
                 {featured.map(entry => <CourseCard key={entry.course.slug} entry={entry} compact={featured.length > 1 && remaining.length > 0} />)}
@@ -185,13 +186,13 @@ export function UserDashboard({ catalog }: { catalog: Course[] }) {
             </section>
           )}
           {remaining.length > 0 && (
-            <section>
+            <section id="dashboard-courses">
               <div className={styles.heading}>
                 <h2>My courses</h2>
-                <Link className={styles.link} href="/my-courses">View all <ArrowRight size={16} /></Link>
+                {remaining.length > 6 && <button type="button" className={styles.link} aria-expanded={showAll} onClick={() => setShowAll(value => !value)}>{showAll ? "Show less" : "View all"} <ArrowRight size={16} /></button>}
               </div>
               <div className={`${styles.grid} ${styles.libraryGrid}`}>
-                {remaining.slice(0, 6).map(entry => <CourseCard key={entry.course.slug} entry={entry} />)}
+                {(showAll ? remaining : remaining.slice(0, 6)).map(entry => <CourseCard key={entry.course.slug} entry={entry} />)}
               </div>
             </section>
           )}

@@ -1,13 +1,12 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { safeAuthNext } from "@/lib/auth-types";
 import { googleConfig, googleRedirectUri, loginErrorUrl, oauthStateCookie } from "@/lib/server/google-oauth";
 
 export const runtime = "nodejs";
 
 // Step 1: send the learner to Google's consent screen.
 export async function GET(request: NextRequest) {
-  const next = safeAuthNext(request.nextUrl.searchParams.get("next"));
+  const next = "/";
   const config = googleConfig();
   if (!config) return NextResponse.redirect(loginErrorUrl(request, "google_not_configured", next));
 

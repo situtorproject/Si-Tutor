@@ -7,7 +7,7 @@ const footerLinks = [
   { href: "/subjects", label: "Courses" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About Us" },
-  { href: "/my-courses", label: "My Learning" },
+  { href: "/dashboard", label: "My Learning" },
 ];
 
 const legalLinks = [
