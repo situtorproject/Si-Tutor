@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { AuthError, authenticateUser, createUser, findUser, changeUserPassword, updateUserProfile } from "@/lib/server/user-repository";
 import type { StudentLevel } from "@/lib/auth-types";
-import { endSession, readSession, sessions, startSession } from "@/lib/server/session";
+import { endSession, readSession, startSession } from "@/lib/server/session";
 
 export const runtime = "nodejs";
 const levels: StudentLevel[] = ["High school", "University", "Lifelong learner"];
@@ -65,7 +65,7 @@ export async function PATCH(request: NextRequest) {
   if (!allowedOrigin(request)) return json({ error: "This request is not allowed." }, 403);
   if (!request.headers.get("content-type")?.includes("application/json")) return json({ error: "Expected JSON data." }, 415);
 
-  const { token, session } = readSession(request);
+  const { session } = readSession(request);
   if (!session) return json({ error: "Please Log In again." }, 401);
 
   try {
@@ -93,7 +93,6 @@ export async function PATCH(request: NextRequest) {
       }
       if (password !== data.confirmPassword) throw new AuthError("Your passwords do not match.");
       const user = await changeUserPassword(session.userId, currentPassword, password);
-      for (const [key, value] of sessions) if (key !== token && value.userId === session.userId) sessions.delete(key);
       return json({ user });
     }
     throw new AuthError("Unknown account action.");

@@ -1,13 +1,40 @@
 # Supabase setup
 
-## User profiles
+## Connect the app
 
-Run the migration in `migrations/202612190001_create_user_profiles.sql` from the Supabase Dashboard SQL Editor.
+Add these variables to the Vercel project (Production and Preview as needed):
 
-## Disable email confirmation for development
+- `NEXT_PUBLIC_SUPABASE_URL`: the project URL.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: the publishable key.
+- `SUPABASE_SERVICE_ROLE_KEY`: the server-only service role key. Keep it private and do not add the `NEXT_PUBLIC_` prefix.
+- `AUTH_SESSION_SECRET`: optional, at least 32 random characters. If omitted, the server-only Supabase key signs the app session cookie.
 
-For the hosted Supabase project, open **Authentication → Sign In / Providers → Email** and turn **Confirm email** off. This lets email/password signups create a session without sending a confirmation email. Supabase hosted projects have confirmation enabled by default; this setting is managed in the Auth dashboard and is not changed by the SQL migration.
+After changing Vercel variables, redeploy the project.
 
-The current app authentication still uses `TestData/users.json`; it does not call Supabase Auth yet. When signup is connected to Supabase Auth, keep **Confirm email** off for development so test signups do not use the project's limited confirmation-email quota. The profile migration sets new profiles to `active` independently of `email_confirmed_at`; `status` is reserved for account access state (`active` or `suspended`).
+## Apply database migrations
 
-Before opening the system to real users, review the confirmation setting and enable email verification if required by the production signup policy.
+Run both SQL files in order from the Supabase Dashboard SQL Editor:
+
+1. `migrations/202612190001_create_user_profiles.sql`
+2. `migrations/202612200001_profile_access_fields.sql`
+3. `migrations/202612200002_grant_server_profile_access.sql`
+
+The first migration creates a profile automatically whenever Supabase Auth creates a user. The second adds profile fields and persistent course enrollments. The third grants the server role the table privileges required by the app.
+
+## First admin account
+
+Create and sign in to the account that should own the admin area. Then run this in the SQL Editor, replacing the email with that account's email:
+
+```sql
+update public.profiles
+set role_id = 2, admin_role = 'owner'
+where lower(email) = lower('owner@example.com');
+```
+
+## Email confirmation
+
+This app creates accounts through Supabase Auth and confirms them immediately so the current sign-up flow can sign in right away. If production should require email verification, the sign-up UI and confirmation callback need to be changed before switching that policy on.
+
+## Node.js version
+
+Use Node.js 22 or newer. Current Supabase packages in the lockfile require Node.js 22; `package.json` now declares that minimum so Vercel selects a compatible runtime.

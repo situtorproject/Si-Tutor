@@ -1,41 +1,49 @@
-import { randomBytes } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import type { NextRequest, NextResponse } from "next/server";
 
-// In-memory sessions shared by every auth route in this Node process.
-// Restarting the server clears them. Move to persistent storage for production.
 export const sessionCookieName = "si-tutor-session";
 export type Session = { userId: string; expiresAt: number };
 
-const memory = globalThis as typeof globalThis & { siTutorSessions?: Map<string, Session> };
-export const sessions = memory.siTutorSessions ??= new Map<string, Session>();
+function sessionSecret() {
+  // Use a dedicated secret when supplied; the Supabase service key is a safe fallback
+  // because it is server-only and stable across Vercel instances.
+  const secret = process.env.AUTH_SESSION_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  if (!secret || secret.length < 32) throw new Error("Set AUTH_SESSION_SECRET (at least 32 characters) or SUPABASE_SERVICE_ROLE_KEY.");
+  return secret;
+}
+
+function sign(payload: string) {
+  return createHmac("sha256", sessionSecret()).update(payload).digest("base64url");
+}
 
 export function readSession(request: NextRequest) {
   const token = request.cookies.get(sessionCookieName)?.value ?? "";
-  const session = sessions.get(token);
-  if (!session || session.expiresAt <= Date.now()) {
-    sessions.delete(token);
+  const [payload, signature, extra] = token.split(".");
+  if (!payload || !signature || extra) return { token, session: null };
+  try {
+    const expected = Buffer.from(sign(payload));
+    const received = Buffer.from(signature);
+    if (expected.length !== received.length || !timingSafeEqual(expected, received)) return { token, session: null };
+    const session = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as Session;
+    if (!session.userId || !Number.isFinite(session.expiresAt) || session.expiresAt <= Date.now()) return { token, session: null };
+    return { token, session };
+  } catch {
     return { token, session: null };
   }
-  return { token, session };
 }
 
 export function startSession(request: NextRequest, response: NextResponse, userId: string, remember: boolean) {
-  for (const [key, value] of sessions) if (value.expiresAt <= Date.now()) sessions.delete(key);
-  const oldToken = request.cookies.get(sessionCookieName)?.value;
-  if (oldToken) sessions.delete(oldToken);
-  const token = randomBytes(32).toString("hex");
   const maxAge = remember ? 30 * 24 * 60 * 60 : 12 * 60 * 60;
-  sessions.set(token, { userId, expiresAt: Date.now() + maxAge * 1000 });
-  response.cookies.set(sessionCookieName, token, {
+  const payload = Buffer.from(JSON.stringify({ userId, expiresAt: Date.now() + maxAge * 1000 })).toString("base64url");
+  response.cookies.set(sessionCookieName, `${payload}.${sign(payload)}`, {
     httpOnly: true,
     sameSite: "lax",
     secure: request.nextUrl.protocol === "https:",
     path: "/",
-    ...(remember ? { maxAge } : {}),
+    maxAge,
   });
 }
 
-export function endSession(request: NextRequest, response: NextResponse) {
-  sessions.delete(request.cookies.get(sessionCookieName)?.value ?? "");
+export function endSession(_request: NextRequest, response: NextResponse) {
   response.cookies.set(sessionCookieName, "", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 0 });
 }
