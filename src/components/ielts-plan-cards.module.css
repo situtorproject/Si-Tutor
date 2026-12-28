@@ -360,7 +360,7 @@
   text-transform: uppercase;
 }
 
-/* Four prices per row on iPad, matching the compact Courses layout. */
+/* Four prices per row on iPad. */
 @media (min-width: 768px) and (max-width: 1366px) {
   .packages .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .compactCard { min-width: 0; min-height: 230px; padding: 18px 10px 12px; border-radius: 18px; }

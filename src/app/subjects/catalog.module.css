@@ -1708,40 +1708,44 @@ li.courseCard > .courseMedia {
   aspect-ratio: 16 / 9;
 }
 
-/* Tablet: give four compact cards the full row, with categories above them. */
+/* Tablet: desktop-style category sidebar and three cards per row. */
 @media (min-width: 768px) and (max-width: 1366px) {
   .subjectIntro,
   .subjectIntro:has(~ .catalogLayout .courses) { margin: 8px 0 24px; }
   .subjectIntro:has(~ .catalogLayout .courses) > :first-child { padding-top: 0; }
   .browserLayout:has(> .courses) { margin-top: 0; }
-  .browserLayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .browserLayout { grid-template-columns: clamp(176px, 18vw, 220px) minmax(0, 1fr); gap: 16px; }
   .browserLayout:has(> .courses) > .sidebar,
   .browserLayout > .sidebar {
-    position: static;
+    position: sticky;
     height: auto;
+    min-height: 470px;
     margin-top: 0;
-    padding: 6px;
+    padding: 10px;
     overflow: visible;
   }
-  .sidebar .sidebarTitle { display: none; }
-  .sidebar ul { position: relative; display: flex; flex-wrap: wrap; gap: 0; height: auto; }
-  .sidebar ul::before {
-    position: absolute;
-    inset: 0 0 52px;
-    background: repeating-linear-gradient(to bottom, transparent 0 51px, #45e5f547 51px 52px);
-    content: "";
-    pointer-events: none;
+  .sidebar .sidebarTitle { display: block; padding: 6px 5px 10px; font-size: 11px; }
+  .sidebar ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; height: auto; }
+  .sidebar li { min-width: 0; padding: 0; border-right: 0; }
+  .sidebar li + li { border-top: 1px solid #45e5f547; }
+  .sidebar a {
+    min-height: 44px;
+    margin: 2px 0;
+    padding: 4px;
+    gap: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    font-size: 11px;
   }
-  .sidebar li { flex: none; min-width: 0; height: 52px; padding: 4px; border-right: 1px solid #45e5f547; }
-  .sidebar li + li { border-top: 0; }
-  .sidebar li:last-child { border-right: 0; }
-  .sidebar a { min-height: 44px; height: 100%; margin: 0; padding: 4px 9px; }
-  .sidebar .sidebarLabel { white-space: nowrap; }
+  .sidebar .sidebarLabel { white-space: normal; }
+  .sidebar .sidebarIcon { width: 24px; height: 24px; border-radius: 8px; }
+  .sidebar .sidebarCount { padding: 1px 5px; font-size: 10px; }
   .sidebarActive { border-radius: 14px; }
 
   .courseGrid:not(.courseList),
   .mixedGrid .courseArea {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
   .courseGrid:not(.courseList) { grid-auto-rows: 470px; }
