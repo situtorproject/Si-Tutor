@@ -1678,3 +1678,26 @@ li.courseCard > .courseMedia {
 .courseFooter .footerPrice { min-width: 0; font-size: clamp(20px, 1.4vw, 28px); }
 .courseCard .courseFooter .footerPrice .aud { font-size: .8em; }
 .courseFooter .details { padding: 6px clamp(10px, .8vw, 14px); font-size: clamp(11.5px, .8vw, 12.5px); }
+
+/* University and HSC artwork include their category titles and need their full frame. */
+.courseCard[data-subject="mathematics"] .courseCategory {
+  top: 4px;
+  right: 4px;
+  left: auto;
+}
+.courseCard:is([data-subject="mathematics"], [data-subject="hsc"]) .courseMedia {
+  background: #09172b;
+  border-radius: 10px;
+}
+.courseCard:is([data-subject="mathematics"], [data-subject="hsc"]) .courseMedia img {
+  object-fit: contain;
+  object-position: center;
+}
+.courseCard:is([data-subject="mathematics"], [data-subject="hsc"]):hover .courseMedia img {
+  transform: none;
+}
+.courseGrid:not(.courseList) .courseCard:is([data-subject="mathematics"], [data-subject="hsc"]) .courseMedia {
+  flex-shrink: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}

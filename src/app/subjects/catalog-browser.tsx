@@ -366,6 +366,7 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
   return (
     <motion.article
       className={styles.courseCard}
+      data-subject={subject.slug}
       data-style={course.slug === "citizenship-preparation" ? "citizenship" : undefined}
       onPointerMove={updateCardEdgeGlow}
       onPointerLeave={clearCardEdgeGlow}
