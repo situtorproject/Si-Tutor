@@ -1724,6 +1724,7 @@ li.courseCard > .courseMedia {
     padding: 10px;
     overflow: visible;
   }
+  .browserLayout:has(> .courses) > .sidebar { margin-top: var(--course-sidebar-offset, 0px); }
   .sidebar .sidebarTitle { display: block; padding: 6px 5px 10px; font-size: 11px; }
   .sidebar ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; height: auto; }
   .sidebar li { min-width: 0; padding: 0; border-right: 0; }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
@@ -216,6 +216,32 @@ function CatalogFrame({
   search: ReactNode;
   children: ReactNode;
 }) {
+  const browserLayoutRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const layout = browserLayoutRef.current;
+    const toolbar = layout?.querySelector<HTMLElement>(`.${styles.courseToolbar}`);
+    if (!layout || !toolbar) return;
+
+    const alignSidebar = () => {
+      const toolbarStyle = getComputedStyle(toolbar);
+      const area = toolbar.parentElement;
+      const rowGap = area && toolbar.closest(`.${styles.mixedGrid}`)
+        ? parseFloat(getComputedStyle(area).rowGap) || 0
+        : 0;
+      const offset = toolbar.getBoundingClientRect().height
+        + (parseFloat(toolbarStyle.marginTop) || 0)
+        + (parseFloat(toolbarStyle.marginBottom) || 0)
+        + rowGap;
+      layout.style.setProperty("--course-sidebar-offset", `${offset}px`);
+    };
+
+    const observer = new ResizeObserver(alignSidebar);
+    observer.observe(toolbar);
+    alignSidebar();
+    return () => observer.disconnect();
+  }, [activeSlug]);
+
   return (
     <MotionConfig reducedMotion="user">
       <motion.header
@@ -265,7 +291,7 @@ function CatalogFrame({
               </div>
             </motion.section>
           )}
-          <div className={styles.browserLayout}>
+          <div ref={browserLayoutRef} className={styles.browserLayout}>
             <Sidebar subjects={subjects} catalog={catalog} activeSlug={activeSlug} />
             {children}
           </div>
