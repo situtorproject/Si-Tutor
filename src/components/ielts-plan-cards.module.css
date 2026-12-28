@@ -359,3 +359,19 @@
   letter-spacing: .09em;
   text-transform: uppercase;
 }
+
+/* Four prices per row on iPad, matching the compact Courses layout. */
+@media (min-width: 768px) and (max-width: 1366px) {
+  .packages .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .compactCard { min-width: 0; min-height: 230px; padding: 18px 10px 12px; border-radius: 18px; }
+  .compactCard .name { min-height: 42px; margin-inline: 0; font-size: 16px; line-height: 1.3; }
+  .compactCard .priceRow { gap: 4px; margin: 12px 0 0; }
+  .compactCard .price { font-size: 28px; }
+  .compactCard .unit { font-size: 12px; }
+  .compactCard .compactDescription { margin-inline: 0; font-size: 12px; line-height: 1.5; }
+  .compactCard .divider { margin: 12px 0; }
+  .compactCard .compactCta { min-height: 36px; padding: 7px 8px; gap: 5px; font-size: 11px; }
+  .compactCta svg { width: 16px; height: 16px; }
+  .popular { padding: 4px 8px; font-size: 9px; }
+  .tag { top: 8px; right: 8px; padding: 2px 6px; font-size: 8px; }
+}

@@ -1701,3 +1701,65 @@ li.courseCard > .courseMedia {
   height: auto;
   aspect-ratio: 16 / 9;
 }
+
+/* Tablet: give four compact cards the full row, with categories above them. */
+@media (min-width: 768px) and (max-width: 1366px) {
+  .browserLayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .browserLayout:has(> .courses) > .sidebar,
+  .browserLayout > .sidebar {
+    position: static;
+    height: auto;
+    margin-top: 0;
+    padding: 6px;
+    overflow-x: auto;
+  }
+  .sidebar .sidebarTitle { display: none; }
+  .sidebar ul { display: flex; gap: 6px; }
+  .sidebar li { flex: none; }
+  .sidebar li + li { border-top: 0; }
+  .sidebar a { min-height: 42px; margin: 0; padding: 4px 9px; }
+  .sidebar .sidebarLabel { white-space: nowrap; }
+  .sidebarActive { border-radius: 14px; }
+
+  .courseGrid:not(.courseList),
+  .mixedGrid .courseArea {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .courseGrid:not(.courseList) { grid-auto-rows: 470px; }
+  .mixedGrid .courseArea { grid-auto-rows: auto; }
+  .mixedGrid .courseArea .courseCard { height: 470px; min-height: 0; }
+  .courseToolbar { margin: 0 0 12px; }
+  .sidebar { scrollbar-width: thin; scrollbar-color: #28516b transparent; }
+  .courseGrid:not(.courseList) > .courseCard { min-height: 0; height: 100%; }
+  .mixedGrid .courseArea .courseGrid > .courseCard { height: 470px; }
+  .courseCard { border-radius: 20px; }
+  .courseCard .courseBody { min-width: 0; padding: 10px; }
+  .courseGrid:not(.courseList) .courseMedia,
+  li.courseCard > .courseMedia,
+  .courseGrid:not(.courseList) .courseCard[data-style="citizenship"] .courseMedia {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
+    margin: 6px 6px 0;
+    border-radius: 14px;
+  }
+  .courseGrid:not(.courseList) .courseCard:is([data-subject="mathematics"], [data-subject="hsc"]) .courseMedia { aspect-ratio: 16 / 9; }
+  .courseCategory { padding: 4px 8px; font-size: 10px; }
+  .courseCard .pace { gap: 5px; font-size: 11px; line-height: 1.4; white-space: normal; }
+  .paceIcon { width: 24px; height: 24px; flex-shrink: 0; }
+  .courseCard .courseBody h2 { font-size: 16px; line-height: 1.3; }
+  .courseCard .courseBody .courseDescription { font-size: 12px; line-height: 1.5; }
+  .courseCard .courseMeta { flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+  .courseCard .courseMeta li { flex-shrink: 0; padding: 3px 6px; gap: 3px; font-size: 10px; }
+  .courseMeta li svg { width: 12px; height: 12px; }
+  .courseBuyNowRow { margin-top: auto; gap: 6px; padding-top: 8px; }
+  .courseBuyNowRow > .courseBuyNowButton,
+  .packageBuyActions > .courseBuyNowButton { min-height: 32px; padding: 3px 7px; font-size: 10px; }
+  .packageBuyActions { flex-wrap: wrap; gap: 6px; }
+  .courseBuyNowIcon { width: 15px; height: 18px; }
+  .courseBuyNowIcon svg { width: 15px; height: 15px; }
+  .courseCard .courseFooter { flex-wrap: wrap; gap: 7px; padding-top: 10px; }
+  .courseCard .courseFooter .footerPrice { font-size: 20px; }
+  .courseCard .courseFooter .details { padding: 6px 8px; font-size: 10px; }
+}

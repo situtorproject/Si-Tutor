@@ -122,6 +122,16 @@ p.skillsDescription {
   font-size: 9px;
 }
 
+@media (min-width: 768px) and (max-width: 1366px) {
+  .packages .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .packages .package { height: 470px; min-height: 0; }
+  .package .skills { gap: 2px 8px; font-size: 11px; }
+  .package .skills > span { gap: 4px; }
+  .package .band { flex-wrap: wrap; gap: 3px; font-size: 11px; line-height: 1.4; }
+  .package .band strong { font-size: 12px; }
+  .bestValueBanner { padding: 4px 8px; font-size: 9px; }
+}
+
 
 
 
