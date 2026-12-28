@@ -588,7 +588,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, #142746f5 0%, #142746e6 35%, #14274670 63%, #14274614 100%);
+  background: linear-gradient(90deg, #142746d9 0%, #14274680 28%, transparent 52%);
   content: "";
   pointer-events: none;
 }
@@ -1710,6 +1710,10 @@ li.courseCard > .courseMedia {
 
 /* Tablet: give four compact cards the full row, with categories above them. */
 @media (min-width: 768px) and (max-width: 1366px) {
+  .subjectIntro,
+  .subjectIntro:has(~ .catalogLayout .courses) { margin: 8px 0 24px; }
+  .subjectIntro:has(~ .catalogLayout .courses) > :first-child { padding-top: 0; }
+  .browserLayout:has(> .courses) { margin-top: 0; }
   .browserLayout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .browserLayout:has(> .courses) > .sidebar,
   .browserLayout > .sidebar {
@@ -1717,10 +1721,10 @@ li.courseCard > .courseMedia {
     height: auto;
     margin-top: 0;
     padding: 6px;
-    overflow-x: auto;
+    overflow: visible;
   }
   .sidebar .sidebarTitle { display: none; }
-  .sidebar ul { display: flex; gap: 6px; }
+  .sidebar ul { display: flex; flex-wrap: wrap; gap: 6px; height: auto; }
   .sidebar li { flex: none; }
   .sidebar li + li { border-top: 0; }
   .sidebar a { min-height: 42px; margin: 0; padding: 4px 9px; }

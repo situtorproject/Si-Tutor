@@ -309,7 +309,7 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
                     src={subjectBackgrounds[subject.slug] ?? subject.image}
                     alt=""
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 520px"
+                    sizes="(max-width: 640px) 100vw, (max-width: 920px) 50vw, 43vw"
                   />
                   <span className={styles.subjectText}>
                     <h2>{subject.name}</h2>
