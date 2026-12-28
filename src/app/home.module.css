@@ -614,31 +614,44 @@
 .categoryPosterTitle {
   position: absolute;
   z-index: 1;
-  top: 25%;
-  left: 5%;
-  max-width: 58%;
+  top: 32%;
+  left: 6%;
+  max-width: 50%;
   background: linear-gradient(105deg, #79f4ff 0%, #3edcff 48%, #ef9bff 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  font-size: clamp(26px, 4.2cqw, 58px);
+  font-size: clamp(26px, 8.5cqw, 48px);
   font-weight: 800;
   letter-spacing: -.04em;
   line-height: 1.05;
   -webkit-text-stroke: .35px #061a36;
-  filter: drop-shadow(0 1px 2px #001020) drop-shadow(0 0 5px #42e7ffcc) drop-shadow(0 3px 8px #00142a);
+  filter: none;
   transform: translateY(-50%);
 }
+
+.categoryPosterTitle > span { display: block; white-space: nowrap; }
 
 .categoryItem[data-slug="ielts"] .categoryPosterTitle,
 .categoryItem[data-slug="pte"] .categoryPosterTitle,
 .categoryItem[data-slug="hsc"] .categoryPosterTitle {
-  font-size: clamp(36px, 7cqw, 72px);
+  font-size: clamp(48px, 16cqw, 92px);
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.categoryItem .categoryAction {
+  left: 6cqw;
+  bottom: 5cqw;
+  gap: 3cqw;
 }
 
 .categoryItem[data-slug="engineering"] .categoryPosterTitle {
-  font-size: clamp(22px, 3.5cqw, 42px);
+  font-size: clamp(19px, 6.8cqw, 40px);
 }
+
+.categoryItem[data-slug="citizenship"] .categoryPosterTitle { font-size: clamp(23px, 7.4cqw, 42px); }
+.categoryItem[data-slug="mathematics"] .categoryPosterTitle { font-size: clamp(25px, 8cqw, 46px); }
 
 /* Sized from the card so the pill stays below the artwork at every width. */
 .categoryAction {

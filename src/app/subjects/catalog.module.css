@@ -575,13 +575,22 @@
   gap: 18px;
   overflow: hidden;
   padding: 22px 24px;
-  border: 1.5px solid #32b9f2;
+  border: 1.5px solid #45e5f573;
   border-top-width: 1px;
   border-left-width: 1px;
   border-radius: 24px;
-  background: var(--tone);
-  box-shadow: 0 0 0 1px #45e5f52b, 0 0 12px #149dd922, 0 16px 36px -30px #000000cc;
+  background: #142746;
+  box-shadow: 0 16px 36px -30px #000000cc;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .3s;
+}
+
+.subjectCard::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #142746f5 0%, #142746e6 35%, #14274670 63%, #14274614 100%);
+  content: "";
+  pointer-events: none;
 }
 
 .subjectBg {
@@ -607,8 +616,8 @@
 .subjectCard:hover,
 .subjectCard:focus-visible {
   transform: translateY(-5px);
-  border-color: #72f1ff;
-  box-shadow: 0 0 0 2px #45e5f557, 0 0 25px #45e5f55c, 0 26px 50px -30px #000000cc;
+  border-color: #45e5f5;
+  box-shadow: 0 0 18px #45e5f51f, 0 26px 50px -30px #000000cc;
 }
 
 .subjectCard:hover .subjectBg {
@@ -626,11 +635,9 @@
 
 
 .subjectCard h2 {
-  color: #d8fff0;
-  background: linear-gradient(100deg, #36f5aa 0%, #8cf8c7 32%, #f2fff9 76%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #45e5f5;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 700;
   letter-spacing: -.03em;
@@ -664,22 +671,21 @@
   align-self: flex-start;
   padding: 11px 18px;
   border-radius: 999px;
-  border: 1px solid #d8ccff9c;
-  background: linear-gradient(110deg, #c4b5fd2e 0%, #a78bfa22 55%, #e9d5ff31 100%);
-  color: #f7f3ff;
+  border: 1px solid #45e5f5;
+  background: #142746;
+  color: #f4f8ff;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 20px -10px #020817cc, 0 0 16px #c4b5fd24, inset 0 1px 0 #ffffff70;
-  backdrop-filter: blur(10px) saturate(135%);
+  box-shadow: none;
   transition: background .25s, color .25s, gap .25s, box-shadow .25s, transform .25s;
 }
 
 .subjectCard:is(:hover, :focus-visible) .viewCourses {
   gap: 13px;
-  border-color: #e9d5ff;
-  background: linear-gradient(110deg, #c4b5fd52 0%, #a78bfa45 55%, #e9d5ff55 100%);
-  color: #fff;
-  box-shadow: 0 10px 24px -9px #020817dd, 0 0 22px #c4b5fd52, inset 0 1px 0 #ffffffa3;
+  border-color: #45e5f5;
+  background: #45e5f5;
+  color: #06243d;
+  box-shadow: 0 0 16px #45e5f52b;
   transform: translateY(-1px);
 }
 

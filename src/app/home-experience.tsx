@@ -79,14 +79,21 @@ function Hero() {
 /* ─────────── Categories ─────────── */
 
 const categoryPosters: Record<string, string> = {
-  hsc: "/home/category-posters/hsc-bg-1600x900.jpg",
-  ielts: "/home/category-posters/ielts-bg-1600x900.jpg",
-  robotics: "/home/category-posters/ai-robotics-bg-1600x900.jpg",
-  mathematics: "/home/category-posters/university-stem-bg-1600x900.jpg",
-  engineering: "/home/category-posters/engineering-technology-bg-v2.png",
-  citizenship: "/home/category-posters/australian-citizenship-bg-1600x900.jpg",
-  business: "/home/category-posters/ai-for-business-bg-1600x900.jpg",
-  pte: "/home/category-posters/pte-bg-1600x900.jpg",
+  hsc: "/home/category-posters/Edited-Poster/hsc-background-card-V1.png",
+  ielts: "/home/category-posters/Edited-Poster/ielts-background-card-V3.png",
+  robotics: "/home/category-posters/Edited-Poster/ai-robotics-background-card-V1.png",
+  mathematics: "/home/category-posters/Edited-Poster/university-stem-background-card-V1.png",
+  engineering: "/home/category-posters/Edited-Poster/engineering-technology-background-card-V1.png",
+  citizenship: "/home/category-posters/Edited-Poster/australian-citizenship-background-card-V1.png",
+  business: "/home/category-posters/Edited-Poster/ai-for-business-background-card-V1.png",
+  pte: "/home/category-posters/Edited-Poster/pte-background-card-V1.png",
+};
+const categoryTitleLines: Record<string, readonly string[]> = {
+  mathematics: ["University", "STEM"],
+  robotics: ["AI", "& Robotics"],
+  engineering: ["Engineering &", "Technology"],
+  business: ["AI for", "Business"],
+  citizenship: ["Australian", "Citizenship"],
 };
 // Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
 function tiltCard(event: PointerEvent<HTMLElement>) {
@@ -182,7 +189,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
                     sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
                   />
                   <span className={styles.categoryPosterTitle}>
-                    {subject.slug === "robotics" ? <>AI<br />&amp; Robotics</> : subject.name}
+                    {(categoryTitleLines[subject.slug] ?? [subject.name]).map((line) => <span key={line}>{line}</span>)}
                   </span>
                 </span>
                 <span className={styles.categoryAction}>
