@@ -1724,11 +1724,13 @@ li.courseCard > .courseMedia {
     overflow: visible;
   }
   .sidebar .sidebarTitle { display: none; }
-  .sidebar ul { display: flex; flex-wrap: wrap; gap: 6px; height: auto; }
-  .sidebar li { flex: none; }
+  .sidebar ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; height: auto; }
+  .sidebar li { min-width: 0; padding: 4px; }
   .sidebar li + li { border-top: 0; }
-  .sidebar a { min-height: 42px; margin: 0; padding: 4px 9px; }
-  .sidebar .sidebarLabel { white-space: nowrap; }
+  .sidebar li:not(:nth-child(3n)) { border-right: 1px solid #45e5f547; }
+  .sidebar li:nth-child(n + 4) { border-top: 1px solid #45e5f547; }
+  .sidebar a { min-height: 44px; height: 100%; margin: 0; padding: 4px 9px; }
+  .sidebar .sidebarLabel { white-space: normal; }
   .sidebarActive { border-radius: 14px; }
 
   .courseGrid:not(.courseList),
